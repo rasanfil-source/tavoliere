@@ -7468,6 +7468,10 @@ body[data-mode="admin"] .admin-shell-body {
   }
 }
 
+[data-colored-meal-marks] {
+  accent-color: var(--primary);
+}
+
 /* Segni attenuati su fondo chiaro, indipendenti dalla palette scelta. */
 :root[data-colored-meal-marks="true"] :is(.week-meal-button, .month-flag)[aria-pressed="true"] {
   background: #edf4ef;
