@@ -573,7 +573,7 @@ const PERSONAL_APPEARANCE_DEFAULTS = Object.freeze({
   themePalette: 'inchiostro', interfaceStyle: 'cool',
   defaultView: DEFAULT_OPENING_VIEW, summaryLayout: 'classic',
   summaryResidentLabel: 'name',
-  monthControlsSide: 'right', weekStartsOn: 'monday', language: 'it'
+  monthControlsSide: 'right', weekStartsOn: 'monday', language: 'it', coloredMealMarks: false
 });
 
 function getPersonalPreferencesStorageKey() {
@@ -603,6 +603,7 @@ function applyResidentPreferences(settings) {
   const preferences = loadResidentPreferences();
   const appearance = Object.fromEntries(Object.entries(PERSONAL_APPEARANCE_DEFAULTS)
     .map(([key, fallback]) => [key, preferences[key] || fallback]));
+  appearance.coloredMealMarks = preferences.coloredMealMarks === true;
   appearance.weekStartsOn = preferences.weekStartsOn === 'sunday' ? 'sunday' : 'monday';
   // La cucina segue la scelta condivisa degli amministratori anche quando
   // il browser conserva una preferenza personale memorizzata per kitchenLayout.
@@ -1016,6 +1017,7 @@ const elements = {
   adminSummaryResidentLabelSelect: document.querySelector('[data-admin-summary-resident-label-select]'),
   adminAdaptationsTitle: document.querySelector('[data-admin-adaptations-title]'),
   adminAdaptationsDescription: document.querySelector('[data-admin-adaptations-description]'),
+  coloredMealMarks: document.querySelector('[data-colored-meal-marks]'),
   residentDevicePreferencesIntro: document.querySelector('[data-resident-device-preferences-intro]'),
   viewPreferenceHelp: document.querySelector('[data-view-preference-help]'),
   adminLayoutsHelp: document.querySelector('[data-admin-layouts-help]'),
@@ -1460,6 +1462,18 @@ if (elements.adminAdaptationsCancel) {
 if (elements.adminAdaptationsReset) {
   elements.adminAdaptationsReset.addEventListener('click', handleAdminAdaptationsReset);
 }
+elements.coloredMealMarks?.addEventListener('change', () => {
+  const enabled = elements.coloredMealMarks.checked;
+  try {
+    storeResidentPreferences({ ...loadResidentPreferences(), coloredMealMarks: enabled });
+    state.centerContactSettings.coloredMealMarks = enabled;
+    document.documentElement.dataset.coloredMealMarks = String(enabled);
+  } catch (error) {
+    elements.coloredMealMarks.checked = state.centerContactSettings.coloredMealMarks === true;
+    if (elements.adminThemeStatus) elements.adminThemeStatus.textContent = friendlyErrorMessage(error, 'Errore durante il salvataggio');
+  }
+});
+
 if (elements.adminThemeSelect) {
   elements.adminThemeSelect.addEventListener('change', handleThemeSelectChange);
 }
@@ -1674,6 +1688,7 @@ async function applyCenterDefaultLanguage(centerSettings) {
 }
 
 function renderAllViews() {
+  document.documentElement.dataset.coloredMealMarks = String(state.centerContactSettings?.coloredMealMarks === true);
   if (state.mode === 'kitchen' && elements.status?.dataset?.freshness === 'current') {
     setKitchenScreenFreshnessStatus();
   } else if (['participant', 'week', 'summary'].includes(state.mode)
@@ -6546,6 +6561,7 @@ function syncAdminAdaptationsForm() {
     elements.adminWeekStartsOnSelect.value = state.centerContactSettings.weekStartsOn || 'monday';
   }
   syncAdaptationsContextCopy();
+  if (elements.coloredMealMarks) elements.coloredMealMarks.checked = state.centerContactSettings.coloredMealMarks === true;
   const currentPalette = state.pendingThemePalette || state.centerContactSettings.themePalette || 'inchiostro';
   const currentInterfaceStyle = state.pendingInterfaceStyle || state.centerContactSettings.interfaceStyle || 'cool';
   document.documentElement.dataset.theme = currentPalette;
@@ -6664,6 +6680,7 @@ async function handleAdminAdaptationsSave() {
       summaryResidentLabel: elements.adminSummaryResidentLabelSelect?.value || state.centerContactSettings.summaryResidentLabel,
       monthControlsSide: elements.adminMonthControlsSideSelect?.value || state.centerContactSettings.monthControlsSide,
       weekStartsOn: elements.adminWeekStartsOnSelect?.value || state.centerContactSettings.weekStartsOn || 'monday',
+      coloredMealMarks: state.centerContactSettings.coloredMealMarks === true,
       language: languageToSave
     };
     const kitchenLayout = elements.adminKitchenLayoutSelect?.value;

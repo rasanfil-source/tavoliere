@@ -78,7 +78,7 @@
         if (['admin', 'kitchen', 'summary'].includes(params.get('view'))
             || params.has('invite') || params.has('adminInvite')) return;
         // La build sostituisce il grafo aggiuntivo con URL identificati dall'impronta del contenuto.
-        var residentModulePreloads = ["/assets/chunk-Q47RTCF6.js","/assets/chunk-RHTB44Z5.js","/assets/chunk-TDLIOMZU.js"];
+        var residentModulePreloads = ["/assets/chunk-CSWWLJAO.js","/assets/chunk-RHTB44Z5.js","/assets/chunk-TAJT26W4.js"];
         residentModulePreloads.forEach(function (path) {
           var link = document.createElement('link');
           link.rel = 'modulepreload';
@@ -127,22 +127,22 @@
     </script>
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/app-icon-any-192-v2.png">
     <link rel="apple-touch-icon" sizes="192x192" href="/icons/app-icon-any-192-v2.png">
-    <link rel="stylesheet" href="/assets/styles-6MAI3AHK.css">
+    <link rel="stylesheet" href="/assets/styles-ZCW4BY4C.css">
     <link rel="stylesheet" href="/assets/summary-matrix-refinements-VPPVULZU.css">
-    <script type="module" src="/assets/app-VDJN2JUJ.js" onerror="window.__showStartupRecovery(true)"></script>
-      <link rel="modulepreload" href="/assets/chunk-5BA36XBM.js">
+    <script type="module" src="/assets/app-HFM24TTK.js" onerror="window.__showStartupRecovery(true)"></script>
+      <link rel="modulepreload" href="/assets/chunk-5JOLLB3P.js">
     <link rel="modulepreload" href="/assets/chunk-ARTIAUVC.js">
-    <link rel="modulepreload" href="/assets/chunk-DT4SS6C7.js">
     <link rel="modulepreload" href="/assets/chunk-EGR3CO3S.js">
     <link rel="modulepreload" href="/assets/chunk-FF5MZSFQ.js">
     <link rel="modulepreload" href="/assets/chunk-IMMYBHEU.js">
     <link rel="modulepreload" href="/assets/chunk-JUUUUMHC.js">
     <link rel="modulepreload" href="/assets/chunk-L3JQRADJ.js">
     <link rel="modulepreload" href="/assets/chunk-LYSTTI3X.js">
+    <link rel="modulepreload" href="/assets/chunk-MNNA3GIO.js">
     <link rel="modulepreload" href="/assets/chunk-O2XFH626.js">
     <link rel="modulepreload" href="/assets/chunk-OM4YWYRX.js">
     <link rel="modulepreload" href="/assets/chunk-T63ZSDGB.js">
-    <link rel="modulepreload" href="/assets/chunk-TG27BU64.js">
+    <link rel="modulepreload" href="/assets/chunk-UB4NV5JX.js">
   </head>
   <body>
     <div class="startup-gate" data-startup-gate aria-hidden="true">
@@ -819,6 +819,10 @@
                     <p class="admin-option-help" data-admin-adaptations-description data-i18n="admin.adaptations.description">Personalizzazioni dell'aspetto e del comportamento dell'app.</p>
                   </div>
                   <p class="admin-option-help resident-device-preferences-intro" data-resident-device-preferences-intro hidden>Queste preferenze restano su questo dispositivo.</p>
+                  <label class="checkbox-row">
+                    <input type="checkbox" data-colored-meal-marks>
+                    <span data-i18n="resident.preferences.coloredMealMarks">Accessibilità (segni colorati)</span>
+                  </label>
 
                   <label class="field-label admin-default-view-picker" data-admin-default-view-picker>
                     <span data-i18n="viewPreference.label">Vista di apertura preferita</span>

@@ -43,7 +43,8 @@ test('changing language rerenders loaded calendars and summary without fetching 
     const calls = [];
     const elements = { adminLanguageSelect: { value: 'it' } };
     const { renderAllViews } = bind(['renderAllViews'], {
-      state: { mode }, elements, document: {}, getLocale, renderPendingMealStatus() {},
+      state: { mode, centerContactSettings: {} }, elements,
+      document: { documentElement: { dataset: {} } }, getLocale, renderPendingMealStatus() {},
       renderMode: () => calls.push('mode'),
       renderParticipantMeals: () => calls.push(mode),
       applyTranslations: () => calls.push('translations')

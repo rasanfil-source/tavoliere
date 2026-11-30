@@ -151,6 +151,7 @@
   "resident.preferences.defaultViewHelp": "La vista inicial predeterminada en aquest dispositiu.",
   "resident.preferences.description": "Personalitza l’aplicació en aquest dispositiu.",
   "resident.preferences.intro": "Aquestes preferències es desen en aquest dispositiu.",
+  "resident.preferences.coloredMealMarks": "Accessibilitat (marques de colors)",
   "resident.preferences.layoutsHelp": "Tria l’aspecte de cada funció per separat.",
   "resident.preferences.save": "Desa les preferències",
   "resident.preferences.title": "Preferències en aquest dispositiu",
