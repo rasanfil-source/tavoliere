@@ -3,6 +3,8 @@ name: Kitchen monthly totals
 on:
   schedule:
     - cron: '5 19,20,21,22,23 * * *'
+    - cron: '37 1 * * *'
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
