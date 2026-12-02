@@ -486,6 +486,7 @@ const MEAL_VIEW_SWIPE_MIN_X = 52;
 const MEAL_VIEW_SWIPE_MAX_Y = 96;
 const BASE_ADMIN_DIET_NUMBERS = Object.freeze([1, 2, 3, 4]);
 const RESIDENT_PREFERENCES_STORAGE_KEY = 'tavolaComune.residentPreferences';
+const DEVICE_ACCESSIBILITY_PREFERENCE_KEY = 'tavolaComune.deviceAccessibility.coloredMealMarks';
 const MEAL_REMINDER_PREFERENCE_STORAGE_KEY = 'tavolaComune.mealRemindersEnabled';
 const MEAL_REMINDER_HISTORY_STORAGE_KEY = 'tavolaComune.mealReminderHistory';
 const MEAL_REMINDER_RECONCILE_MS = 60 * 1000;
@@ -573,7 +574,7 @@ const PERSONAL_APPEARANCE_DEFAULTS = Object.freeze({
   themePalette: 'inchiostro', interfaceStyle: 'cool',
   defaultView: DEFAULT_OPENING_VIEW, summaryLayout: 'classic',
   summaryResidentLabel: 'name',
-  monthControlsSide: 'right', weekStartsOn: 'monday', language: 'it', coloredMealMarks: false
+  monthControlsSide: 'right', weekStartsOn: 'monday', language: 'it'
 });
 
 function getPersonalPreferencesStorageKey() {
@@ -599,11 +600,30 @@ function loadResidentPreferences() {
   }
 }
 
+function loadDeviceAccessibilityPreference(legacyValue) {
+  try {
+    const storedValue = window.localStorage.getItem(DEVICE_ACCESSIBILITY_PREFERENCE_KEY);
+    if (storedValue === 'true') return true;
+    if (storedValue === 'false') return false;
+    if (legacyValue === true || legacyValue === false) {
+      storeDeviceAccessibilityPreference(legacyValue);
+      return legacyValue;
+    }
+  } catch {
+    return legacyValue === true;
+  }
+  return false;
+}
+
+function storeDeviceAccessibilityPreference(enabled) {
+  window.localStorage.setItem(DEVICE_ACCESSIBILITY_PREFERENCE_KEY, String(enabled));
+}
+
 function applyResidentPreferences(settings) {
   const preferences = loadResidentPreferences();
   const appearance = Object.fromEntries(Object.entries(PERSONAL_APPEARANCE_DEFAULTS)
     .map(([key, fallback]) => [key, preferences[key] || fallback]));
-  appearance.coloredMealMarks = preferences.coloredMealMarks === true;
+  appearance.coloredMealMarks = loadDeviceAccessibilityPreference(preferences.coloredMealMarks);
   appearance.weekStartsOn = preferences.weekStartsOn === 'sunday' ? 'sunday' : 'monday';
   // La cucina segue la scelta condivisa degli amministratori anche quando
   // il browser conserva una preferenza personale memorizzata per kitchenLayout.
@@ -1465,7 +1485,7 @@ if (elements.adminAdaptationsReset) {
 elements.coloredMealMarks?.addEventListener('change', () => {
   const enabled = elements.coloredMealMarks.checked;
   try {
-    storeResidentPreferences({ ...loadResidentPreferences(), coloredMealMarks: enabled });
+    storeDeviceAccessibilityPreference(enabled);
     state.centerContactSettings.coloredMealMarks = enabled;
     document.documentElement.dataset.coloredMealMarks = String(enabled);
   } catch (error) {
@@ -6680,7 +6700,6 @@ async function handleAdminAdaptationsSave() {
       summaryResidentLabel: elements.adminSummaryResidentLabelSelect?.value || state.centerContactSettings.summaryResidentLabel,
       monthControlsSide: elements.adminMonthControlsSideSelect?.value || state.centerContactSettings.monthControlsSide,
       weekStartsOn: elements.adminWeekStartsOnSelect?.value || state.centerContactSettings.weekStartsOn || 'monday',
-      coloredMealMarks: state.centerContactSettings.coloredMealMarks === true,
       language: languageToSave
     };
     const kitchenLayout = elements.adminKitchenLayoutSelect?.value;

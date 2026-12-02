@@ -1,52 +1,52 @@
 {
   "schema": 1,
-  "release": "75975774e41e2335",
+  "release": "d8b6e0f4cfc77b48",
   "firebaseVersion": "12.17.0",
   "firestore": "full",
-  "entry": "/assets/app-HFM24TTK.js",
+  "entry": "/assets/app-D4QBQENK.js",
   "styles": [
     "/assets/styles-JPKMVR2Y.css",
     "/assets/summary-matrix-refinements-VPPVULZU.css"
   ],
   "initial": [
-    "/assets/app-HFM24TTK.js",
-    "/assets/chunk-5JOLLB3P.js",
+    "/assets/app-D4QBQENK.js",
+    "/assets/chunk-3DMFMAOT.js",
+    "/assets/chunk-666C7ZWY.js",
     "/assets/chunk-ARTIAUVC.js",
     "/assets/chunk-EGR3CO3S.js",
     "/assets/chunk-FF5MZSFQ.js",
+    "/assets/chunk-GN5W257I.js",
     "/assets/chunk-IMMYBHEU.js",
     "/assets/chunk-JUUUUMHC.js",
     "/assets/chunk-L3JQRADJ.js",
     "/assets/chunk-LYSTTI3X.js",
-    "/assets/chunk-MNNA3GIO.js",
     "/assets/chunk-O2XFH626.js",
     "/assets/chunk-OM4YWYRX.js",
-    "/assets/chunk-T63ZSDGB.js",
-    "/assets/chunk-UB4NV5JX.js"
+    "/assets/chunk-T63ZSDGB.js"
   ],
   "resident": [
-    "/assets/app-HFM24TTK.js",
-    "/assets/chunk-5JOLLB3P.js",
+    "/assets/app-D4QBQENK.js",
+    "/assets/chunk-3DMFMAOT.js",
+    "/assets/chunk-666C7ZWY.js",
     "/assets/chunk-ARTIAUVC.js",
-    "/assets/chunk-CSWWLJAO.js",
+    "/assets/chunk-CTN5L6VV.js",
     "/assets/chunk-EGR3CO3S.js",
     "/assets/chunk-FF5MZSFQ.js",
+    "/assets/chunk-GN5W257I.js",
     "/assets/chunk-IMMYBHEU.js",
+    "/assets/chunk-JILGWNHX.js",
     "/assets/chunk-JUUUUMHC.js",
     "/assets/chunk-L3JQRADJ.js",
     "/assets/chunk-LYSTTI3X.js",
-    "/assets/chunk-MNNA3GIO.js",
     "/assets/chunk-O2XFH626.js",
     "/assets/chunk-OM4YWYRX.js",
     "/assets/chunk-RHTB44Z5.js",
-    "/assets/chunk-T63ZSDGB.js",
-    "/assets/chunk-TAJT26W4.js",
-    "/assets/chunk-UB4NV5JX.js"
+    "/assets/chunk-T63ZSDGB.js"
   ],
   "residentPreloads": [
-    "/assets/chunk-CSWWLJAO.js",
-    "/assets/chunk-RHTB44Z5.js",
-    "/assets/chunk-TAJT26W4.js"
+    "/assets/chunk-CTN5L6VV.js",
+    "/assets/chunk-JILGWNHX.js",
+    "/assets/chunk-RHTB44Z5.js"
   ],
   "outputs": {
     "/assets/chunk-WGIQMEHI.js": {
@@ -75,7 +75,7 @@
         }
       ]
     },
-    "/assets/chunk-BWBSKIE6.js": {
+    "/assets/chunk-7Y4DABOF.js": {
       "bytes": 32829,
       "source": "summary-matrix-view.js",
       "inputs": [
@@ -84,7 +84,7 @@
       ],
       "imports": [
         {
-          "path": "/assets/chunk-MNNA3GIO.js",
+          "path": "/assets/chunk-666C7ZWY.js",
           "kind": "import-statement"
         },
         {
@@ -96,7 +96,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -126,7 +126,7 @@
         }
       ]
     },
-    "/assets/chunk-OGQECLQU.js": {
+    "/assets/chunk-VL6IJFQR.js": {
       "bytes": 2890,
       "source": "booking-for.mjs",
       "inputs": [
@@ -138,7 +138,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -147,7 +147,7 @@
         }
       ]
     },
-    "/assets/chunk-X5PVEURO.js": {
+    "/assets/chunk-HQWQ3XGJ.js": {
       "bytes": 21151,
       "source": "admin-center.js",
       "inputs": [
@@ -167,7 +167,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -246,7 +246,7 @@
         }
       ]
     },
-    "/assets/chunk-2JLDUIJA.js": {
+    "/assets/chunk-X6ZW4IB6.js": {
       "bytes": 5523,
       "source": "kitchen-data.js",
       "inputs": [
@@ -262,7 +262,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -325,7 +325,7 @@
         }
       ]
     },
-    "/assets/chunk-FKKYMFVZ.js": {
+    "/assets/chunk-PPX4KEGA.js": {
       "bytes": 12617,
       "source": "admin-participant-data.js",
       "inputs": [
@@ -338,7 +338,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-CSWWLJAO.js",
+          "path": "/assets/chunk-JILGWNHX.js",
           "kind": "import-statement"
         },
         {
@@ -346,7 +346,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-UB4NV5JX.js",
+          "path": "/assets/chunk-3DMFMAOT.js",
           "kind": "import-statement"
         },
         {
@@ -362,7 +362,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -408,13 +408,13 @@
         }
       ]
     },
-    "/assets/chunk-TAJT26W4.js": {
+    "/assets/chunk-CTN5L6VV.js": {
       "bytes": 1906,
       "source": "participant-data.js",
       "inputs": [],
       "imports": [
         {
-          "path": "/assets/chunk-CSWWLJAO.js",
+          "path": "/assets/chunk-JILGWNHX.js",
           "kind": "import-statement"
         },
         {
@@ -422,7 +422,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-UB4NV5JX.js",
+          "path": "/assets/chunk-3DMFMAOT.js",
           "kind": "import-statement"
         },
         {
@@ -438,7 +438,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -463,7 +463,7 @@
         }
       ]
     },
-    "/assets/chunk-CSWWLJAO.js": {
+    "/assets/chunk-JILGWNHX.js": {
       "bytes": 25077,
       "source": null,
       "inputs": [
@@ -475,7 +475,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-UB4NV5JX.js",
+          "path": "/assets/chunk-3DMFMAOT.js",
           "kind": "import-statement"
         },
         {
@@ -499,27 +499,27 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-FKKYMFVZ.js",
+          "path": "/assets/chunk-PPX4KEGA.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-FKKYMFVZ.js",
+          "path": "/assets/chunk-PPX4KEGA.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-FKKYMFVZ.js",
+          "path": "/assets/chunk-PPX4KEGA.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-FKKYMFVZ.js",
+          "path": "/assets/chunk-PPX4KEGA.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-FKKYMFVZ.js",
+          "path": "/assets/chunk-PPX4KEGA.js",
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-FKKYMFVZ.js",
+          "path": "/assets/chunk-PPX4KEGA.js",
           "kind": "dynamic-import"
         }
       ]
@@ -537,8 +537,8 @@
         }
       ]
     },
-    "/assets/app-HFM24TTK.js": {
-      "bytes": 275819,
+    "/assets/app-D4QBQENK.js": {
+      "bytes": 275986,
       "source": "app.js",
       "inputs": [
         "prototypes/firebase-spark-pwa/public/refresh-schedule.js",
@@ -553,7 +553,7 @@
       ],
       "imports": [
         {
-          "path": "/assets/chunk-MNNA3GIO.js",
+          "path": "/assets/chunk-666C7ZWY.js",
           "kind": "import-statement"
         },
         {
@@ -565,7 +565,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-UB4NV5JX.js",
+          "path": "/assets/chunk-3DMFMAOT.js",
           "kind": "import-statement"
         },
         {
@@ -581,7 +581,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -609,7 +609,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-X5PVEURO.js",
+          "path": "/assets/chunk-HQWQ3XGJ.js",
           "kind": "dynamic-import"
         },
         {
@@ -625,7 +625,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-2JLDUIJA.js",
+          "path": "/assets/chunk-X6ZW4IB6.js",
           "kind": "dynamic-import"
         },
         {
@@ -637,7 +637,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-TAJT26W4.js",
+          "path": "/assets/chunk-CTN5L6VV.js",
           "kind": "dynamic-import"
         },
         {
@@ -649,7 +649,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-BWBSKIE6.js",
+          "path": "/assets/chunk-7Y4DABOF.js",
           "kind": "dynamic-import"
         },
         {
@@ -657,12 +657,12 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-OGQECLQU.js",
+          "path": "/assets/chunk-VL6IJFQR.js",
           "kind": "dynamic-import"
         }
       ]
     },
-    "/assets/chunk-MNNA3GIO.js": {
+    "/assets/chunk-666C7ZWY.js": {
       "bytes": 1331,
       "source": null,
       "inputs": [
@@ -674,7 +674,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         }
       ]
@@ -695,7 +695,7 @@
       ],
       "imports": []
     },
-    "/assets/chunk-UB4NV5JX.js": {
+    "/assets/chunk-3DMFMAOT.js": {
       "bytes": 17912,
       "source": null,
       "inputs": [
@@ -710,7 +710,7 @@
           "kind": "import-statement"
         },
         {
-          "path": "/assets/chunk-5JOLLB3P.js",
+          "path": "/assets/chunk-GN5W257I.js",
           "kind": "import-statement"
         },
         {
@@ -764,7 +764,7 @@
       ],
       "imports": []
     },
-    "/assets/chunk-5JOLLB3P.js": {
+    "/assets/chunk-GN5W257I.js": {
       "bytes": 57183,
       "source": null,
       "inputs": [
@@ -990,43 +990,43 @@
     "/admin-center.js": "68d2724681ba6c9f57e0acee77cdaf1a5d895c6c91683fe742e24c1f5e3bf868",
     "/admin-participant-data.js": "e9ea3a50c12c752bccb37aa2e2b6d71e5c74a75019f446541b61d4c1f77f1326",
     "/administrator-deletion-protection.js": "74c324fad5aeab5474b261ab807a0d6ba59e10a2a62fddc11c9f31783edbf6cd",
-    "/app.js": "b9ff3f21b40161819ab26e1edca2e7e7cd0f7b3bef1c57d619329a6170946dd1",
-    "/assets/app-HFM24TTK.js": "ab40c21f50d797398aaf959c4e49eaf0440387cec5e3fe1ac6e3aafb8670c7f1",
-    "/assets/chunk-2JLDUIJA.js": "7ad09ff9ba6a8cb6feda668ee030d603e190ad6132fc0939538008ca7b5da9c3",
-    "/assets/chunk-5JOLLB3P.js": "9d58f2b6c2c7b9c775bb60fbdc9c22742fa3e87dbb70faaa53c02da0fea6904b",
+    "/app.js": "e849fa8272d0bb7365d2333267aba5302dd0d95aa2e092afc79f3da506cc3848",
+    "/assets/app-D4QBQENK.js": "57ed4a8ebf4c810f9177a0101a23a2a9d4299f80ef105871d4893fe4ea192d8a",
+    "/assets/chunk-3DMFMAOT.js": "6e2e87e699207f244cdaca4e7cafb01e4c29153a493e60180fafd506ea19852d",
+    "/assets/chunk-666C7ZWY.js": "8c6916aa51934c847c3a3d75b5951d86f3d3a81d69c9e889074208f540716d45",
+    "/assets/chunk-7Y4DABOF.js": "127bc7dacb924cad740ac9de601817dcd6b1cf2a563139477da7718464dfc5d5",
     "/assets/chunk-AEBO42EE.js": "04beea27a84b1d250057d424d21da7e2c102e0b7fccecf020f67539e79617e3a",
     "/assets/chunk-ARTIAUVC.js": "967c660b70465987ffe07064e25c52f70fa8a58bd70d77eec3e31c8217e751b8",
-    "/assets/chunk-BWBSKIE6.js": "dfe070869dc88e2f2d6b1c1842c71c0241681ea3dfe83b384450f6c458a6573f",
-    "/assets/chunk-CSWWLJAO.js": "0fdcaba55ce3cef08e36586adf2b991e3e2b9a5cb463279baf3d2984ec280e87",
+    "/assets/chunk-CTN5L6VV.js": "a423cbd23c2b3a81ee4868ed63fc532c03a3f64e46a7e026cc64778d9b9057c7",
     "/assets/chunk-CXNZ2KIU.js": "01833d8893d29b8255b70740de19bc28e73617fcc613f04d8b54d2c90a1eef7e",
     "/assets/chunk-DWXLEUQY.js": "581488a00a816c5f8cd4d737625ad27cd11b89cd41381402a41d090006c9fe31",
     "/assets/chunk-E3KFODFT.js": "0abba36982c1a2b2633d2af26a6556617f0d2b6ef59509820c560124244a1dc7",
     "/assets/chunk-EGR3CO3S.js": "2c26a28310c36f8be8004fa3f0561fa431da2099312115a48022ef1aa608f170",
     "/assets/chunk-FF5MZSFQ.js": "3988a47c6df1a87e61b4c9ef7dcf890dfee1f6d4ae84f47d1501e930c2900a30",
-    "/assets/chunk-FKKYMFVZ.js": "6b78432f034eb352ad07f324f71b3b7991aec7ba032c5b894eb82e716b88663f",
+    "/assets/chunk-GN5W257I.js": "4cc48a9896cfc4a0305d445018f77cfa7a6dc7f46308955b796855fdf5210312",
     "/assets/chunk-GRDUZTR3.js": "12c62428b82b867b0766cfe8767677c8da1a17f5d2aa0304f8d1349b60c22171",
     "/assets/chunk-HGYJIJQK.js": "d52ca21f4f6ca8ff22313144d83ae0046432fa5d03338f963a7e4033066b9cb5",
     "/assets/chunk-HJPSU4QJ.js": "27e058349484e160c3154c5530022d0d46961f6cac2a47a8e3c083dfa68720ef",
+    "/assets/chunk-HQWQ3XGJ.js": "a260cb0b0c92f450f9c6fc72b99fa3a2d0579563fcb140c8851e67dde2cf9c45",
     "/assets/chunk-HW45K4EX.js": "e58a5d715a4cd8075c45adf1988cbeb77e76f882f6c1ec500c2845fe04318219",
     "/assets/chunk-IMMYBHEU.js": "0edc0050ce4ea5829924c51823a384a9a1880a4d3800d735523c5ff40ae69a90",
+    "/assets/chunk-JILGWNHX.js": "78be766319e335dcc7c6f34011c43c462df9c73f75059ffb110d902f241bc9ae",
     "/assets/chunk-JUUUUMHC.js": "af40e302eed6a3d763db4270ea97cfabb31fd3a26c74c24532cd50a9fae6b32c",
     "/assets/chunk-JVYOCBY6.js": "19955b0ddc55d8356f30b9bd888f3c51da0c1426e75588346c5d5ac836d20971",
     "/assets/chunk-KDLWB7XC.js": "d778aa0b9be89610817244b1f7d6e2068bc61e0bcee43895456d0dcb97057e48",
     "/assets/chunk-L3JQRADJ.js": "b78596eea271a971d7171163cc60f6789cafcdcc2aee06a9b5948f516448daff",
     "/assets/chunk-LYSTTI3X.js": "6dc9a614d8a6584c440f8bfe92782d606ac28296edc9c5deb3364ff98e47e581",
-    "/assets/chunk-MNNA3GIO.js": "bece76696d9f789c3d1cfffdc2fd11c62844bf102d55d2ea91218ef6dcd35904",
     "/assets/chunk-N5CSXH3Q.js": "97d9f3390dab8773460c57c3ace8130baabf9d66001495548574274b0ef7a4f3",
     "/assets/chunk-O2XFH626.js": "d9cad469beb0997cded3780659461d023f24353d6a947fe77434f079536af5f9",
-    "/assets/chunk-OGQECLQU.js": "8adc9639b2ee2906aebe9983179c9dbe7e39c2a8eee3118607f8f7ec09956686",
     "/assets/chunk-OM4YWYRX.js": "9acbbae6afdd7fb8cedae4320c3d0a9c5cdb223ad2f67091e8ccf61954cc2281",
+    "/assets/chunk-PPX4KEGA.js": "5095dd965d7c1048bbc28bc6f782ad9437db504e22ed25ca9ac45aaf068958db",
     "/assets/chunk-RHTB44Z5.js": "47efb7fd44da302909ddcbf2ccbd9d48198ed8db1024ca919b1ce731b6219560",
     "/assets/chunk-T63ZSDGB.js": "bc2e8a6bdc97fa6fccb5de860735e864a8e8d7e69737e9570ce342e9ed78153e",
-    "/assets/chunk-TAJT26W4.js": "5e6aa8fcaf3abba2c06aee4032bf72dcbb6f1d9392415dceaba7b567ebe8f480",
     "/assets/chunk-TFTCEFYC.js": "685715515d60ca182374364bc2664dbc42774d1e29284762a5d0a92ca62537e6",
-    "/assets/chunk-UB4NV5JX.js": "2abdf19405f8bbc0e88e5397293586e308cb732e5fbd82638845b80f9455f149",
     "/assets/chunk-V675H2SI.js": "674e5420a49f47cb62fd7a12b36370b4dab94911cd82b7dc5eb2f2e8d10866b6",
+    "/assets/chunk-VL6IJFQR.js": "e6506333d89c513208b4c64a9f58cb590bbff6c667e9e2da40cbe3e4cd20dd46",
     "/assets/chunk-WGIQMEHI.js": "62f35103d2158fb3a674bc2f13c76b4d18892633e07919d2dc416b5809cb7d93",
-    "/assets/chunk-X5PVEURO.js": "917fe2ebbb9ea2868729a677e3126158decb2a2a9604860d3d012bc6027231b9",
+    "/assets/chunk-X6ZW4IB6.js": "15292ea220868b38ff09491ffd80ff9aa6f6f511671f2bf07dc12d778d840f12",
     "/assets/chunk-YQJIS4TJ.js": "c07d6cc28f1b4f390bcb92bacbe9965d67013967e546b48bc961d29637fe8315",
     "/assets/styles-JPKMVR2Y.css": "024fa5643992f77c56bfa0e34384ab90d627cc7accc492dc83df9995a7bbe718",
     "/assets/summary-matrix-refinements-VPPVULZU.css": "01d2d8ed90a47e72c8255d84fd6430550ee5f5bbc9fbb56cbc7184c570083f12",
@@ -1059,13 +1059,13 @@
     "/domain/participant-profile.mjs": "2aed7a66bd36529a3e1d8f46289daab2ff7a6058a8af1939fa8c484a9f9b84c1",
     "/firebase-client.js": "4c1a006662f0031b8cfc918cede8ebe9bf2fd11e3cd672a7a13245128c757029",
     "/html-utils.js": "8d6d010d753e969f0c3e7a3aa12ffdecb4935e1a000636c6ec66aebe569ab79e",
-    "/i18n/ca.json": "e3fdf731081d30102f864b6a3e716d13b6c6b1bd21855fc88ad86efc7d1e2e74",
-    "/i18n/de.json": "fe92c3e0a2540d8b3ab70d0b5741f4528cb3d5c688870f837bac15bf3ef16182",
-    "/i18n/en.json": "7a9128d55405467ed26a1cab8d6219e4f68a31c97c263c56f6cdfa9ca72d7f1b",
-    "/i18n/es.json": "62d0d9ed22937d3ef20f492ed851e067e51c6d077ba36f3c42ad8f631a0e6b9d",
-    "/i18n/fr.json": "008e40ba7b017ad0cfa29e92c15df288d36e6f2e959236dba3e08bfae157691b",
+    "/i18n/ca.json": "f11dea331cbd8345322deda92039756ae34c12d53b4195e9b42abc4c225e8510",
+    "/i18n/de.json": "b556bf95f5b5bb7519c14790c39db9357cd29ef6332c66fdca61f4eed6b41ddf",
+    "/i18n/en.json": "7495e5339b460b2094d0e18139ea6d722da1c195dc3b70886039d6bb6e243877",
+    "/i18n/es.json": "7eb29dc4215a1545633db8a49b38fd6c816d4627cf0435ee3ff4570063636751",
+    "/i18n/fr.json": "5f792b4b49fc95fd65a3d45db028311e91daa2e240528b23946da83a9104628e",
     "/i18n/i18n.mjs": "03f679877f82d8193b5c7a4249215b77c928d0368d22564c6a25b7465c577b41",
-    "/i18n/it.json": "4687d837002dd8243ea19a28111ea8a9b91c966da9ffae081cfcf39e03b05b42",
+    "/i18n/it.json": "7bdcf6c008f785395e2b531f595e76cabae56bd17f501fd62e0ef11e5d24a8fe",
     "/icons/app-icon-any-192-v2.png": "7f793d96cf03b4249d7d33a2d0363cdd9948abd075544908857ada1f6da8cffc",
     "/icons/app-icon-any-512-v2.png": "6bf58931631783e139853ec743ae631c95f272a51087ebb35b9681ba3008bc91",
     "/icons/app-icon-maskable-192-v2.png": "c42285acf4eb451204d9ccaa35e63d561f90204dae381c7a52769ded5202b95d",
@@ -1074,7 +1074,7 @@
     "/icons/happyduck-badge.png": "762307a286de4d970390a1ac5311386f945f349fbf0a1eb3762d17bdd4d645d2",
     "/icons/happyduck.png": "77138134e9beb5583c46d1db294f459d06c2561867578e9d99c8b0ee418b39c9",
     "/icons/whatsapp.svg": "083bac30fd04e44e09d195d6588943831b142433e94b5c8f50d390baa2d74013",
-    "/index.html": "564a447a26a9c8bb84b67c743248629ac7d24108c79731b0b456aca1eadb30a4",
+    "/index.html": "53723db77ab202264b160b452f99f6ace1677dab78e9989f77b8812d9c209757",
     "/kitchen-data.js": "bc7cfceb4ae9312d3214eb3fe9f96333f3dd49806607547ec959ca378e77cde1",
     "/kitchen-monthly-summary.js": "281a602d1ba1f344d4a03d22b132880671da61858e4b2433f735a14d41f8f68b",
     "/kitchen-notes.js": "70c8440932ab3aa19cc60a29742ed48323e4d0a3b73bd1e6ced0f224161a097f",
@@ -1091,7 +1091,7 @@
     "/summary-matrix-model.js": "27680bd862b3b52fd120f7fc4a4850e0f07e4fa45a47e5435560c5235e5d13c7",
     "/summary-matrix-refinements.css": "01d2d8ed90a47e72c8255d84fd6430550ee5f5bbc9fbb56cbc7184c570083f12",
     "/summary-matrix-view.js": "f9d9f058322162908283c8b36da72afc06866dd27665896b197356059434ea5f",
-    "/sw.js": "f2ae4905179fa08e1c7b1922b9e12841cf71df56fa72fe2443a4862211367af5"
+    "/sw.js": "ee2363f6d2f2df64607e3625631206900400a73c4cc4d0886fdca4cdf97432b7"
   },
   "sources": {
     "prototypes/firebase-spark-pwa/public/access-links.js": "4ecb837ea25af027cf79382934be0effa23965ce707ed0199512832c7a994120",
@@ -1099,7 +1099,7 @@
     "prototypes/firebase-spark-pwa/public/admin-center.js": "ecd46e795c57d3b32e3ca7ef121fd6153d0740ad86fc3c7a417eff0d06105eba",
     "prototypes/firebase-spark-pwa/public/admin-participant-data.js": "b1c8a469d87d825b819fa2f708cf2fe36cdef24d0cce57b8f3a582c6f850ab39",
     "prototypes/firebase-spark-pwa/public/administrator-deletion-protection.js": "ae467f5ac9dcf69ffdd220c3d4e4bd9e3552b9ce95e611636e6f8818ab42ef4a",
-    "prototypes/firebase-spark-pwa/public/app.js": "35b15a762d3616e82cc6c8bffbecbd539b2b70286f8bd1208a66ba0b5a99ab51",
+    "prototypes/firebase-spark-pwa/public/app.js": "14cb77827b02fd4c0afe6a90588405c2cc36676dbf91a8aadd4e5fce408c09df",
     "prototypes/firebase-spark-pwa/public/audit-log.js": "bc3a14c50aacdf7d08e5f24f845d86013617987ddae2f0a4516bb1b4d08af9fe",
     "prototypes/firebase-spark-pwa/public/blessing-view.mjs": "6fca97d0d28aee8067b311a145974c92f29c83f4883c207ac10615c447307b6b",
     "prototypes/firebase-spark-pwa/public/booking-for.mjs": "74efcc3cdb502ab491810caa50b26bb03d2306b3e19baf1964fc34e4b46a82ea",
@@ -1129,13 +1129,13 @@
     "prototypes/firebase-spark-pwa/public/domain/participant-profile.mjs": "4c4ce66d9955d76206b8ca5d3a5f3af83ef596aff3962f01b306f629ffd7feb8",
     "prototypes/firebase-spark-pwa/public/firebase-client.js": "f43a637e1df823f5a014edbb449874f6ed8ea7a41ccf2ca8c1ef71a164748942",
     "prototypes/firebase-spark-pwa/public/html-utils.js": "2aefbb94a60771d863d66b4632eccd553d204b28a977d5a55bc50b0299066fa5",
-    "prototypes/firebase-spark-pwa/public/i18n/ca.json": "e3fdf731081d30102f864b6a3e716d13b6c6b1bd21855fc88ad86efc7d1e2e74",
-    "prototypes/firebase-spark-pwa/public/i18n/de.json": "fe92c3e0a2540d8b3ab70d0b5741f4528cb3d5c688870f837bac15bf3ef16182",
-    "prototypes/firebase-spark-pwa/public/i18n/en.json": "7a9128d55405467ed26a1cab8d6219e4f68a31c97c263c56f6cdfa9ca72d7f1b",
-    "prototypes/firebase-spark-pwa/public/i18n/es.json": "62d0d9ed22937d3ef20f492ed851e067e51c6d077ba36f3c42ad8f631a0e6b9d",
-    "prototypes/firebase-spark-pwa/public/i18n/fr.json": "008e40ba7b017ad0cfa29e92c15df288d36e6f2e959236dba3e08bfae157691b",
+    "prototypes/firebase-spark-pwa/public/i18n/ca.json": "f11dea331cbd8345322deda92039756ae34c12d53b4195e9b42abc4c225e8510",
+    "prototypes/firebase-spark-pwa/public/i18n/de.json": "b556bf95f5b5bb7519c14790c39db9357cd29ef6332c66fdca61f4eed6b41ddf",
+    "prototypes/firebase-spark-pwa/public/i18n/en.json": "7495e5339b460b2094d0e18139ea6d722da1c195dc3b70886039d6bb6e243877",
+    "prototypes/firebase-spark-pwa/public/i18n/es.json": "7eb29dc4215a1545633db8a49b38fd6c816d4627cf0435ee3ff4570063636751",
+    "prototypes/firebase-spark-pwa/public/i18n/fr.json": "5f792b4b49fc95fd65a3d45db028311e91daa2e240528b23946da83a9104628e",
     "prototypes/firebase-spark-pwa/public/i18n/i18n.mjs": "a1d5c63b0cb3fd7805a7032aecceed8d5a29bdd95aff68b8a8e28116ad21d0ea",
-    "prototypes/firebase-spark-pwa/public/i18n/it.json": "4687d837002dd8243ea19a28111ea8a9b91c966da9ffae081cfcf39e03b05b42",
+    "prototypes/firebase-spark-pwa/public/i18n/it.json": "7bdcf6c008f785395e2b531f595e76cabae56bd17f501fd62e0ef11e5d24a8fe",
     "prototypes/firebase-spark-pwa/public/icons/app-icon-any-192-v2.png": "7f793d96cf03b4249d7d33a2d0363cdd9948abd075544908857ada1f6da8cffc",
     "prototypes/firebase-spark-pwa/public/icons/app-icon-any-512-v2.png": "6bf58931631783e139853ec743ae631c95f272a51087ebb35b9681ba3008bc91",
     "prototypes/firebase-spark-pwa/public/icons/app-icon-maskable-192-v2.png": "c42285acf4eb451204d9ccaa35e63d561f90204dae381c7a52769ded5202b95d",
