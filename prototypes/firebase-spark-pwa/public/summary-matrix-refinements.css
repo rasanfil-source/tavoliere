@@ -1303,14 +1303,35 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
   font-weight: 650;
 }
 
-/* In Riepilogo e Cucina Originale i codici sfruttano prima lo spazio
-   orizzontale e vanno a capo soltanto quando la cella non li contiene più. */
+/* Due posti per riga, con l'eventuale ultimo codice centrato. */
 .summary-layout-classic .summary-matrix-diets {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px 8px;
+  gap: 6px 4px;
+  max-width: 9rem;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.summary-layout-classic .summary-matrix-diets > li {
+  flex-basis: calc(50% - 2px);
+  min-width: max-content;
+}
+
+@container (max-width: 112px) {
+  .summary-layout-classic .summary-matrix-diets > li:not(:only-child) {
+    align-self: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    font-size: min(var(--classic-diet-code-size), max(12px, 21cqi));
+  }
+
+  .summary-layout-classic .summary-matrix-diets > li:not(:only-child) .diet-code-badge {
+    min-width: 2em;
+    padding-inline: 0.2em;
+  }
 }
 
 .summary-matrix-empty {
