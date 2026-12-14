@@ -295,7 +295,6 @@ export function scrollSummaryMatrix(
 function renderScreen(screen, { kitchen, activeIndex, residentLabel = "name", showContactHint = true, dietLegend = [] }) {
   const prefix = kitchen ? "kitchen" : "summary";
   const isActive = screen.index === activeIndex;
-  const optionalRowCount = countClassicOptionalRows(screen);
   if (screen.columns.length === 0) {
     return `
       <section class="summary-matrix-screen" data-${prefix}-screen="${screen.index}" role="tabpanel" aria-hidden="${!isActive}">
@@ -306,7 +305,7 @@ function renderScreen(screen, { kitchen, activeIndex, residentLabel = "name", sh
 
   return `
     <section class="summary-matrix-screen" data-${prefix}-screen="${screen.index}" role="tabpanel" aria-hidden="${!isActive}">
-      <table class="summary-matrix summary-matrix-optional-rows-${optionalRowCount}">
+      <table class="summary-matrix">
         ${renderCaption(screen, kitchen)}
         <colgroup>
           <col class="summary-matrix-label-column">
@@ -350,12 +349,6 @@ function renderScreen(screen, { kitchen, activeIndex, residentLabel = "name", sh
       ${renderNotes(screen)}
     </section>
   `;
-}
-
-function countClassicOptionalRows(screen) {
-  return [screen.hasGuestGroup, screen.hasSickMeals, screen.hasSickDiets]
-    .filter(Boolean)
-    .length;
 }
 
 function renderCaption(screen, kitchen) {

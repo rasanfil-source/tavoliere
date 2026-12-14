@@ -1,16 +1,20 @@
 import { test, expect } from '@playwright/test';
 
-test('Riepilogo e Cucina mantengono due diete per riga', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 800 });
+for (const viewport of [360, 646]) {
+test(`Riepilogo e Cucina mantengono due diete per riga a ${viewport}px`, async ({ page }) => {
+  await page.setViewportSize({ width: viewport, height: 800 });
   await page.setContent('<!doctype html><main class="summary-layout-classic"></main>');
   await page.addStyleTag({ path: 'prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css' });
   const failures = await page.locator('main').evaluate(main => {
     const errors = [];
-    for (const width of [60, 68, 69, 70, 71, 72, 73, 84, 140]) {
+    const mobile = innerWidth <= 620;
+    for (const width of mobile ? [60, 68, 69, 70, 71, 72, 73, 84, 140] : [100, 140]) {
       for (const rows of [0, 1, 2, 3]) {
         for (const kitchen of ['', 'summary-matrix-kitchen-diets']) {
-          main.innerHTML = `<div class="summary-matrix summary-matrix-optional-rows-${rows}">
-            <ul style="width:${width}px" class="summary-matrix-diets ${kitchen}"></ul></div>`;
+          main.innerHTML = `<table class="summary-matrix"><tbody>
+            ${'<tr><td>Invitati</td></tr>'.repeat(rows)}
+            <tr><td><ul style="width:${width}px" class="summary-matrix-diets ${kitchen}"></ul></td></tr>
+            </tbody></table>`;
           const list = main.querySelector('ul');
           let original;
           for (const code of ['D1', 'D3', 'D4', 'D5']) {
@@ -18,7 +22,8 @@ test('Riepilogo e Cucina mantengono due diete per riga', async ({ page }) => {
             const [a, b, c, d] = [...list.children].map(item => item.getBoundingClientRect());
             const badge = list.querySelector('.diet-code-badge').getBoundingClientRect();
             original ??= badge;
-            if (badge.height !== original.height ||
+            if (Math.abs(parseFloat(getComputedStyle(list.firstElementChild).fontSize) - (mobile ? 14.4 : 17.92)) > 0.01 ||
+                badge.height !== original.height ||
                 (width >= 2 * original.width + 4 && badge.width !== original.width)) {
               errors.push({ width, rows, kitchen, code, size: badge.width, expected: original.width });
             }
@@ -44,3 +49,4 @@ test('Riepilogo e Cucina mantengono due diete per riga', async ({ page }) => {
   });
   expect(failures).toEqual([]);
 });
+}

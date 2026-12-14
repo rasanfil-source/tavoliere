@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "release": "56ae028b1ebf27a8",
+  "release": "787850b327e97f2e",
   "firebaseVersion": "12.17.0",
   "firestore": "full",
-  "entry": "/assets/app-D4QBQENK.js",
+  "entry": "/assets/app-UNKJSXKU.js",
   "styles": [
     "/assets/styles-JPKMVR2Y.css",
-    "/assets/summary-matrix-refinements-LUSJSC2Y.css"
+    "/assets/summary-matrix-refinements-6TUWWTSR.css"
   ],
   "initial": [
-    "/assets/app-D4QBQENK.js",
+    "/assets/app-UNKJSXKU.js",
     "/assets/chunk-3DMFMAOT.js",
     "/assets/chunk-666C7ZWY.js",
     "/assets/chunk-ARTIAUVC.js",
@@ -25,7 +25,7 @@
     "/assets/chunk-T63ZSDGB.js"
   ],
   "resident": [
-    "/assets/app-D4QBQENK.js",
+    "/assets/app-UNKJSXKU.js",
     "/assets/chunk-3DMFMAOT.js",
     "/assets/chunk-666C7ZWY.js",
     "/assets/chunk-ARTIAUVC.js",
@@ -75,8 +75,8 @@
         }
       ]
     },
-    "/assets/chunk-7Y4DABOF.js": {
-      "bytes": 32829,
+    "/assets/chunk-SJB452TY.js": {
+      "bytes": 32695,
       "source": "summary-matrix-view.js",
       "inputs": [
         "prototypes/firebase-spark-pwa/public/summary-matrix-model.js",
@@ -537,7 +537,7 @@
         }
       ]
     },
-    "/assets/app-D4QBQENK.js": {
+    "/assets/app-UNKJSXKU.js": {
       "bytes": 275986,
       "source": "app.js",
       "inputs": [
@@ -649,7 +649,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-7Y4DABOF.js",
+          "path": "/assets/chunk-SJB452TY.js",
           "kind": "dynamic-import"
         },
         {
@@ -975,8 +975,8 @@
       ],
       "imports": []
     },
-    "/assets/summary-matrix-refinements-LUSJSC2Y.css": {
-      "bytes": 49537,
+    "/assets/summary-matrix-refinements-6TUWWTSR.css": {
+      "bytes": 49003,
       "source": "summary-matrix-refinements.css",
       "inputs": [
         "prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css"
@@ -991,10 +991,9 @@
     "/admin-participant-data.js": "e9ea3a50c12c752bccb37aa2e2b6d71e5c74a75019f446541b61d4c1f77f1326",
     "/administrator-deletion-protection.js": "74c324fad5aeab5474b261ab807a0d6ba59e10a2a62fddc11c9f31783edbf6cd",
     "/app.js": "e849fa8272d0bb7365d2333267aba5302dd0d95aa2e092afc79f3da506cc3848",
-    "/assets/app-D4QBQENK.js": "57ed4a8ebf4c810f9177a0101a23a2a9d4299f80ef105871d4893fe4ea192d8a",
+    "/assets/app-UNKJSXKU.js": "f1a926bc5f27b855b637f7b8f544a286c8cf5a16a58e467ed908ef951d375d57",
     "/assets/chunk-3DMFMAOT.js": "6e2e87e699207f244cdaca4e7cafb01e4c29153a493e60180fafd506ea19852d",
     "/assets/chunk-666C7ZWY.js": "8c6916aa51934c847c3a3d75b5951d86f3d3a81d69c9e889074208f540716d45",
-    "/assets/chunk-7Y4DABOF.js": "127bc7dacb924cad740ac9de601817dcd6b1cf2a563139477da7718464dfc5d5",
     "/assets/chunk-AEBO42EE.js": "04beea27a84b1d250057d424d21da7e2c102e0b7fccecf020f67539e79617e3a",
     "/assets/chunk-ARTIAUVC.js": "967c660b70465987ffe07064e25c52f70fa8a58bd70d77eec3e31c8217e751b8",
     "/assets/chunk-CTN5L6VV.js": "a423cbd23c2b3a81ee4868ed63fc532c03a3f64e46a7e026cc64778d9b9057c7",
@@ -1021,6 +1020,7 @@
     "/assets/chunk-OM4YWYRX.js": "9acbbae6afdd7fb8cedae4320c3d0a9c5cdb223ad2f67091e8ccf61954cc2281",
     "/assets/chunk-PPX4KEGA.js": "5095dd965d7c1048bbc28bc6f782ad9437db504e22ed25ca9ac45aaf068958db",
     "/assets/chunk-RHTB44Z5.js": "47efb7fd44da302909ddcbf2ccbd9d48198ed8db1024ca919b1ce731b6219560",
+    "/assets/chunk-SJB452TY.js": "0ab623adfd63bf5120d1c997bbe41bff9c862c2dd555a0845b337de7bdd6b52c",
     "/assets/chunk-T63ZSDGB.js": "bc2e8a6bdc97fa6fccb5de860735e864a8e8d7e69737e9570ce342e9ed78153e",
     "/assets/chunk-TFTCEFYC.js": "685715515d60ca182374364bc2664dbc42774d1e29284762a5d0a92ca62537e6",
     "/assets/chunk-V675H2SI.js": "674e5420a49f47cb62fd7a12b36370b4dab94911cd82b7dc5eb2f2e8d10866b6",
@@ -1029,7 +1029,7 @@
     "/assets/chunk-X6ZW4IB6.js": "15292ea220868b38ff09491ffd80ff9aa6f6f511671f2bf07dc12d778d840f12",
     "/assets/chunk-YQJIS4TJ.js": "c07d6cc28f1b4f390bcb92bacbe9965d67013967e546b48bc961d29637fe8315",
     "/assets/styles-JPKMVR2Y.css": "024fa5643992f77c56bfa0e34384ab90d627cc7accc492dc83df9995a7bbe718",
-    "/assets/summary-matrix-refinements-LUSJSC2Y.css": "7a8f387ae7abe20cd9e1a2f9605e16f7e9e1fd4c6c4702b0bfe84691d2f5b859",
+    "/assets/summary-matrix-refinements-6TUWWTSR.css": "9ddf91ad7628eab3f0b201691b1f5af71825b2dae02750d338642e046887ce08",
     "/audit-log.js": "3b3b79532fe853ee17c1f2bc70d4e363e6ca4d702240d55f8f6ba54b90cc9854",
     "/blessing-view.mjs": "7f2939097503bc51a7327cfce4fb9272000b747fab5645404c52863e04553f60",
     "/booking-for.mjs": "edcb9781825461c37bd7c4ce0a3f7c0f8c8f214394b606adcee232b54384b518",
@@ -1074,7 +1074,7 @@
     "/icons/happyduck-badge.png": "762307a286de4d970390a1ac5311386f945f349fbf0a1eb3762d17bdd4d645d2",
     "/icons/happyduck.png": "77138134e9beb5583c46d1db294f459d06c2561867578e9d99c8b0ee418b39c9",
     "/icons/whatsapp.svg": "083bac30fd04e44e09d195d6588943831b142433e94b5c8f50d390baa2d74013",
-    "/index.html": "4d9a65cdf60bea38d29aebedb547673dcbeeabe01c73a517ffa6b2cc54ef5691",
+    "/index.html": "29aa8aaff48bb44cbeb6d117b66118f7631e8779dc8fde50a57d3ed150655f64",
     "/kitchen-data.js": "bc7cfceb4ae9312d3214eb3fe9f96333f3dd49806607547ec959ca378e77cde1",
     "/kitchen-monthly-summary.js": "281a602d1ba1f344d4a03d22b132880671da61858e4b2433f735a14d41f8f68b",
     "/kitchen-notes.js": "70c8440932ab3aa19cc60a29742ed48323e4d0a3b73bd1e6ced0f224161a097f",
@@ -1089,9 +1089,9 @@
     "/styles.css": "024fa5643992f77c56bfa0e34384ab90d627cc7accc492dc83df9995a7bbe718",
     "/summary-contact-hint.mjs": "c8d9e1d48ae5277610754c3ebfffe625edba30d0eb3d3c85f8c5b7519717e2ab",
     "/summary-matrix-model.js": "27680bd862b3b52fd120f7fc4a4850e0f07e4fa45a47e5435560c5235e5d13c7",
-    "/summary-matrix-refinements.css": "7a8f387ae7abe20cd9e1a2f9605e16f7e9e1fd4c6c4702b0bfe84691d2f5b859",
-    "/summary-matrix-view.js": "f9d9f058322162908283c8b36da72afc06866dd27665896b197356059434ea5f",
-    "/sw.js": "3cbeac45cf81b763f55d941b4b9b30a92688e746d2c8b8e5706e0d90f156a2b2"
+    "/summary-matrix-refinements.css": "9ddf91ad7628eab3f0b201691b1f5af71825b2dae02750d338642e046887ce08",
+    "/summary-matrix-view.js": "576efc7edf2344d0cd27282dd04b44d053925762f14173577e17b8b83fc52631",
+    "/sw.js": "cc70998d7c5b03b25ce70cdf6b00bd2dbab88a76615534027847c5c0dcda52b4"
   },
   "sources": {
     "prototypes/firebase-spark-pwa/public/access-links.js": "4ecb837ea25af027cf79382934be0effa23965ce707ed0199512832c7a994120",
@@ -1159,8 +1159,8 @@
     "prototypes/firebase-spark-pwa/public/styles.css": "f05239d663226206675f3d8f92499237f1775dd004e2846b2bb7ae5b729d168d",
     "prototypes/firebase-spark-pwa/public/summary-contact-hint.mjs": "7ced78dd49f412af720d84f1d03f445d8f32188c33df5915b20a6e8710305cf1",
     "prototypes/firebase-spark-pwa/public/summary-matrix-model.js": "c61438cbffd0e038f21e3a815ccb610386d46dad5065be782d2be70287fc379b",
-    "prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css": "53f153f5f953cea2939342a9288b33e1246d376ae9147930db64de658eca76b0",
-    "prototypes/firebase-spark-pwa/public/summary-matrix-view.js": "7c668017c5176f05f9f18df92524c3b5abda9838a7bfa70a8476e3ec97fba58a",
+    "prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css": "220f158680cd69d2e54eb7b9113b2e1d1284e7652b4908c18f6abf57eb35e91e",
+    "prototypes/firebase-spark-pwa/public/summary-matrix-view.js": "74ef97ec7a6e3c4b81be99d47d57fc661dfd4e1c4f6daf15bd0bb4b214d8fc29",
     "prototypes/firebase-spark-pwa/public/sw.js": "ab68d4c6df770a1d4dff7cd307020aae7fe37d20f7221fd77ebfd0d193f2ba62",
     "tools/build-public.mjs": "ed830cfc54f7935dfcab4c3ce563c5271be60daf864228c6360972397fe7e509",
     "package-lock.json": "9ceefe538a435895cfc52b669ad1af7296b9312d248c5ed96303a8779d991171"

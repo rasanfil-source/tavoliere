@@ -1114,18 +1114,6 @@ html[data-interface-variant="urban-plus"] .month-flag-present {
   color: var(--ink);
 }
 
-.summary-layout-classic .summary-matrix-optional-rows-1 {
-  --classic-diet-code-size: 1.02rem;
-}
-
-.summary-layout-classic .summary-matrix-optional-rows-2 {
-  --classic-diet-code-size: 0.94rem;
-}
-
-.summary-layout-classic .summary-matrix-optional-rows-3 {
-  --classic-diet-code-size: 0.88rem;
-}
-
 .summary-layout-classic .summary-matrix caption {
   caption-side: top;
 }
@@ -1864,18 +1852,6 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
 
   .summary-layout-classic .summary-matrix {
     --classic-diet-code-size: 0.9rem;
-  }
-
-  .summary-layout-classic .summary-matrix-optional-rows-1 {
-    --classic-diet-code-size: 0.8rem;
-  }
-
-  .summary-layout-classic .summary-matrix-optional-rows-2 {
-    --classic-diet-code-size: 0.73rem;
-  }
-
-  .summary-layout-classic .summary-matrix-optional-rows-3 {
-    --classic-diet-code-size: 0.68rem;
   }
 
   .summary-layout-classic .summary-matrix-meal-heading {
