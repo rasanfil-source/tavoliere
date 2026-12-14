@@ -312,6 +312,15 @@
   text-align: left;
 }
 
+/* Anche senza pulsante, l'altezza della riga segue quella del nome. */
+.summary-layout-classic .summary-matrix-names > li > .summary-matrix-person-name {
+  display: block;
+}
+
+.summary-layout-classic .summary-matrix-names > li > .summary-matrix-contact-actions:empty {
+  display: none;
+}
+
 .summary-matrix-person-trigger {
   display: flex;
   width: 100%;
