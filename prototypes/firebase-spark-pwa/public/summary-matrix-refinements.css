@@ -1309,14 +1309,16 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6px 4px;
+  /* Prima si riduce il distacco tra due tessere larghe 2,25 em. */
+  --diet-gap: clamp(4px, 100% - 4.5 * var(--classic-diet-code-size), 8px);
+  gap: 6px var(--diet-gap);
   max-width: 9rem;
   margin-inline: auto;
   container-type: inline-size;
 }
 
 .summary-layout-classic .summary-matrix-diets > li {
-  flex-basis: calc(50% - 2px);
+  flex-basis: calc((100% - var(--diet-gap)) / 2);
   min-width: max-content;
 }
 
@@ -1325,12 +1327,13 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
     align-self: flex-start;
     flex-direction: column;
     gap: 2px;
-    font-size: min(var(--classic-diet-code-size), max(12px, 21cqi));
   }
 
+  /* Solo se mancano ancora pixel, recupera spazio dai margini interni. */
   .summary-layout-classic .summary-matrix-diets > li:not(:only-child) .diet-code-badge {
-    min-width: 2em;
-    padding-inline: 0.2em;
+    --diet-slot: calc(50cqi - 2px);
+    min-width: min(2.25em, var(--diet-slot));
+    padding-inline: clamp(0.1em, (var(--diet-slot) - 1.49em) / 2, 0.38em);
   }
 }
 
