@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'tavola-comune-app-';
-const CACHE_NAME = CACHE_PREFIX + 'v461';
+const CACHE_NAME = CACHE_PREFIX + 'v462';
 const CATALOG_STORAGE = 'tavola-comune-i18n-v1';
 const SDK_CACHE_PREFIX = 'tavola-comune-sdk-';
 const SDK_CACHE_NAME = SDK_CACHE_PREFIX + '12.17.0';
@@ -42,6 +42,7 @@ const APP_SHELL = [
   '/i18n/i18n.mjs',
   '/manifest.webmanifest',
   '/manifest-kitchen.webmanifest',
+  '/icons/app-icon-any-512-v2.webp',
   '/icons/app-icon-any-512-v2.png',
   '/icons/whatsapp.svg'
 ];
@@ -165,10 +166,19 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin === self.location.origin
-      && ['/manifest.webmanifest', '/manifest-kitchen.webmanifest'].includes(url.pathname)
-      && /^[a-z0-9][a-z0-9_-]{1,63}$/i.test(url.searchParams.get('c') || '')) {
-    event.respondWith(centerManifest(url));
-    return;
+      && ['/manifest.webmanifest', '/manifest-kitchen.webmanifest'].includes(url.pathname)) {
+    if (/^[a-z0-9][a-z0-9_-]{1,63}$/i.test(url.searchParams.get('c') || '')) {
+      event.respondWith(centerManifest(url));
+      return;
+    }
+    // La copia canonica installata corrisponde al manifest di questa versione.
+    // controlled indica solo che il worker è attivo. Non memorizzare URL personali.
+    if (url.searchParams.get('v') === '20261105a'
+        && [...url.searchParams.keys()].every(key => key === 'v' || key === 'controlled')) {
+      event.respondWith(sdkCacheFirst(url.pathname));
+      return;
+    }
+    if (url.search) return;
   }
   if (event.request.mode === 'navigate') {
     event.respondWith(networkFirst(event.request, '/index.html', event));
@@ -187,7 +197,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin === self.location.origin && isAppResourcePath(url.pathname)) {
-    if (url.searchParams.has('v') || /^\/icons\/app-icon-(?:any|maskable)-(?:192|512)-v\d+\.png$/.test(url.pathname)) {
+    if (url.searchParams.has('v') || /^\/icons\/app-icon-(?:any|maskable)-(?:192|512)-v\d+\.(?:png|webp)$/.test(url.pathname)) {
       event.respondWith(versionedCacheFirst(event.request, url.pathname));
       return;
     }

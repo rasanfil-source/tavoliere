@@ -102,6 +102,23 @@ test('generated worker installs the complete resident graph without administrati
   }
 });
 
+test('the offline shell covers the exact splash and manifest URLs used by the document', async () => {
+  const sw = worker();
+  await sw.install();
+  sw.setOffline();
+  const splash = installedHtml.match(/rel="preload" as="image" href="([^"]+)"/)[1];
+  const version = installedHtml.match(/manifest\.searchParams\.set\('v', '([^']+)'\)/)[1];
+  for (const path of [splash, '/icons/app-icon-any-512-v2.png']) {
+    assert.ok(manifest.files[path]);
+    assert.equal(await (await sw.fetch(path)).text(), 'installed');
+  }
+  for (const path of ['/manifest.webmanifest', '/manifest-kitchen.webmanifest']) {
+    for (const suffix of ['', '&controlled=1']) {
+      assert.equal(await (await sw.fetch(path + '?v=' + version + suffix)).text(), 'installed');
+    }
+  }
+});
+
 test('a release reuses exact hashed assets from the old shell while fetching changed assets and HTML', async () => {
   const shared = manifest.resident.filter(path => path !== manifest.entry);
   const previousEntries = new Map(shared.map(path => [origin + path, new Response('previous immutable') ]));

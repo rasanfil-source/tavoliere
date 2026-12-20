@@ -53,7 +53,68 @@ test('installed app reopening applies the personal view after identification', a
     assert.equal(h.state.mode, installed ? 'week' : 'participant');
     assert.equal(installed ? h.state.participantWeek.length : h.state.participantMonth.length, installed ? 7 : 31);
     assert.ok(h.names().includes('usable'));
+    assert.equal(h.names().filter(name => name === 'overrides').length, 1);
   }
+});
+
+test('installed app prepares the personal month once without switching views before verification', async () => {
+  let release;
+  const session = new Promise(resolve => { release = resolve; });
+  const h = residentReopenHarness({ mode: 'week', read: async (name, value) => {
+    if (name === 'session') await session;
+    return value;
+  }, overrides: {
+    isInstalledPersonalAppLaunch: () => true,
+    loadResidentPreferences(id) { assert.equal(id, 'person'); return { defaultView: 'month' }; },
+    applyResidentEntryView() {
+      assert.equal(h.state.residentReady, true);
+      h.state.mode = 'participant';
+      h.state.participantRequestVersion++;
+      return true;
+    }
+  } });
+  const pending = h.run();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.ok(h.names().includes('overrides'));
+  assert.equal(h.state.mode, 'week');
+  assert.equal(h.state.participantMonth.length, 0);
+  assert.ok(!h.names().includes('usable'));
+  release();
+  await pending;
+  assert.equal(h.state.participantMonth.length, 31);
+  for (const stage of ['mealTypes', 'mealWindows', 'overrides', 'rule']) {
+    assert.equal(h.names().filter(name => name === stage).length, 1);
+  }
+});
+
+test('Sunday preferences use the final week, with no second read or background refresh', async () => {
+  const h = residentReopenHarness({ overrides: {
+    isInstalledPersonalAppLaunch: () => true,
+    loadResidentPreferences: () => ({ defaultView: 'week', weekStartsOn: 'sunday' }),
+    applyResidentEntryView: () => false,
+    renderMode() {
+      if (!h.state.residentReady || !h.state.weekStartDate.getDay()) return;
+      h.state.centerContactSettings.weekStartsOn = 'sunday';
+      functions(['startOfWeek', 'realignPersonalWeek'], {
+        state: h.state, getCenterToday: () => new Date(2026, 9, 12, 12)
+      }).realignPersonalWeek();
+    }
+  } });
+  await h.run();
+  assert.equal(h.state.participantWeek[0].date, '2026-10-11');
+  assert.equal(h.names().filter(name => name === 'overrides').length, 1);
+});
+
+test('a stale month hint cannot replace the verified week', async () => {
+  const h = residentReopenHarness({ overrides: {
+    isInstalledPersonalAppLaunch: () => true,
+    loadResidentPreferences: () => ({ defaultView: 'month' }),
+    applyResidentEntryView: () => false
+  } });
+  await h.run();
+  assert.equal(h.state.participantWeek.length, 7);
+  assert.equal(h.state.participantMonth.length, 0);
+  assert.equal(h.names().filter(name => name === 'overrides').length, 2);
 });
 
 test('only an installed launch overrides the URL, not browser reload or history navigation', () => {

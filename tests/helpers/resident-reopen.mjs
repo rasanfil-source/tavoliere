@@ -71,7 +71,7 @@ export function residentReopenHarness({ sources = reopenSources, read = async (_
     loadCenterCalendarSettings: () => settingsReady ||= io('settings', { timezone: 'Europe/Rome' }),
     scheduleOperationalDayRefresh() {},
     applyResidentPreferences: value => value, anchorCalendarToCenterToday: () => false,
-    isInstalledPersonalAppLaunch: () => false,
+    isInstalledPersonalAppLaunch: () => false, loadResidentPreferences: () => ({}),
     loadParticipantWeek,
     loadParticipantMonthData: (id, date, options) => loadParticipantWeek(id, date, 31, options),
     prefetchNextParticipantMonth: () => record('prefetch-month'),
@@ -88,7 +88,7 @@ export function residentReopenHarness({ sources = reopenSources, read = async (_
     extract(sources.app, 'isCenterAccessRevokedError'),
     extract(sources.app, 'toJavaScriptDate'),
     extract(sources.app, 'isMealWindowOpenAtServerTime'),
-    ...['beginParticipantRequest', 'isCurrentParticipantRequest', 'currentPersonalCalendarScope',
+    ...['startOfWeek', 'beginParticipantRequest', 'isCurrentParticipantRequest', 'currentPersonalCalendarScope',
       'preparePersonalCalendarRead', 'loadCurrentParticipantWeek', 'loadCurrentParticipantCalendar',
       'refreshParticipant'].map(name => extract(sources.app, name))].join('\n');
   const { refreshParticipant, invalidateCalendar } = new Function(...Object.keys(dependencies),

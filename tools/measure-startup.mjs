@@ -15,7 +15,7 @@ const desktop = process.env.TAT_PERF_DEVICE === 'desktop';
 const runs = Number(process.env.TAT_PERF_RUNS || 3);
 const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css',
   '.html': 'text/html', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
-  '.png': 'image/png', '.svg': 'image/svg+xml' };
+  '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const resources = new Map();
 const transfers = [];
 const server = createServer(async (request, response) => {

@@ -55,7 +55,9 @@ test('manifest, avvio e notifiche usano A2; nessun asset storico viene pubblicat
     for(const icon of manifest.icons){const name=icon.src.split('/').at(-1);assert.ok(approved[name]);assert.equal(icon.purpose,name.includes('maskable')?'maskable':'any');}
   }
   const html=read('index.html').toString(),app=read('app.js').toString(),sw=read('sw.js').toString();
-  assert.match(html,/rel="preload" as="image" href="\/icons\/app-icon-any-512-v2\.png"/);
+  assert.match(html,/rel="preload" as="image" href="\/icons\/app-icon-any-512-v2\.webp" type="image\/webp"/);
+  assert.match(html,/srcset="\/icons\/app-icon-any-512-v2\.webp 1x"/);
+  assert.ok(read('icons/app-icon-any-512-v2.webp').length < 65000);
   assert.match(html,/<img src="\/icons\/app-icon-any-512-v2\.png"/);
   assert.match(html,/rel="apple-touch-icon" sizes="192x192" href="\/icons\/app-icon-any-192-v2\.png"/);
   assert.match(app,/icon: '\/icons\/app-icon-any-192-v2\.png'/);

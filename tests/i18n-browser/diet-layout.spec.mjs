@@ -3,7 +3,9 @@ import { test, expect } from '@playwright/test';
 for (const viewport of [360, 646]) {
 test(`Riepilogo e Cucina mantengono due diete per riga a ${viewport}px`, async ({ page }) => {
   await page.setViewportSize({ width: viewport, height: 800 });
-  await page.setContent('<!doctype html><main class="summary-layout-classic"></main>');
+  // Come nella PWA, anche WebKit mobile deve usare la larghezza del dispositivo.
+  await page.setContent('<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><main class="summary-layout-classic"></main>');
+  expect(await page.evaluate(() => innerWidth)).toBe(viewport);
   await page.addStyleTag({ path: 'prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css' });
   const failures = await page.locator('main').evaluate(main => {
     const errors = [];

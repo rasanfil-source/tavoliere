@@ -1059,13 +1059,12 @@ export function saveStoredLocale(locale) {
  * @param {boolean} options.development - Modalità sviluppo (mostra chiavi mancanti)
  * @param {string|null} options.centerLocale - Lingua predefinita del centro se presente
  */
-export async function initI18n({ development = false, centerLocale = null } = {}) {
+export async function initI18n({ development = false, centerLocale = null, translateDom = true } = {}) {
   isDevelopment = development;
   const userLocale = readStoredLocale();
   const hasUserChoice = Boolean(userLocale && SUPPORTED_LOCALES.includes(userLocale));
   const locale = resolveLocale(centerLocale);
-  await setLocale(locale, { persist: hasUserChoice });
-  applyTranslations(document);
+  await setLocale(locale, { persist: hasUserChoice, translateDom });
   return locale;
 }
 
@@ -1203,7 +1202,7 @@ function isValidCatalog(value) {
  * @param {Object|boolean} [options={ persist: true }] - Opzioni
  */
 export async function setLocale(locale, options = {}) {
-  const { persist = true } = typeof options === 'boolean' ? { persist: options } : options;
+  const { persist = true, translateDom = true } = typeof options === 'boolean' ? { persist: options } : options;
   const revision = ++localeRequestRevision;
 
   if (!SUPPORTED_LOCALES.includes(locale)) {
@@ -1244,7 +1243,7 @@ export async function setLocale(locale, options = {}) {
   if (persist) {
     saveStoredLocale(currentLocale);
   }
-  applyTranslations(document);
+  if (translateDom) applyTranslations(document);
   return currentLocale;
 }
 

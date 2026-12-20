@@ -34,6 +34,21 @@ test('slow startup shows waiting, not an error or reload; explicit load failure 
   await expect(page.locator('[data-startup-recovery] button')).toHaveText('Réessayer');
 });
 
+test('prolonged startup offers one voluntary retry and a late success cancels it', async ({ page }) => {
+  await page.clock.install();
+  await setup(page);
+  await page.clock.fastForward(10000);
+  const retry = page.locator('[data-startup-recovery] button');
+  await expect(retry).toHaveCount(0);
+  await page.clock.fastForward(10000);
+  await expect(retry).toBeVisible();
+  await expect(page.locator('[role=alert]')).toHaveCount(0);
+  await page.evaluate(() => { window.__showStartupRecovery('slow'); window.__booted = true; });
+  await expect(retry).toHaveCount(1);
+  await retry.click();
+  expect(await page.evaluate(() => window.__booted)).toBe(true);
+});
+
 test('normal startup does not load diagnostic code or create diagnostic globals', async ({ page }) => {
   const requests = await setup(page);
   expect(await page.evaluate(() => typeof window.__startupPerf)).toBe('undefined');

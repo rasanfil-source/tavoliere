@@ -28,6 +28,12 @@ Il periodo viene allineato al fuso orario del centro e al giorno iniziale della 
 
 La PWA installata applica la vista personale dopo il ripristino dell'identità, anche quando l'indirizzo di avvio indica il mese. Ricarica e cronologia conservano la schermata corrente. Le preferenze personali sono locali al dispositivo e alla persona.
 
+Al primo avvio della PWA installata, durante il ripristino di un residente con identità Firebase anonima, la preparazione del calendario usa la vista e l'inizio settimana salvati per quella persona e quel centro. La vista visibile rimane invariata fino alla verifica. Se la preferenza o le date effettive differiscono, si carica il periodo corretto. La traduzione del documento avviene dopo il primo rendering degli elementi dinamici.
+
+La schermata iniziale usa una copia WebP dell'icona A2 a 512 pixel, con il PNG originale di riserva. Il service worker conserva entrambe le immagini e usa i manifest della versione installata anche dopo il cambio del controller. I manifest con centro vengono ancora costruiti al momento della richiesta.
+
+Dopo 10 secondi il controllo integrato nella pagina segnala l'attesa. Dopo 20 secondi, se la schermata iniziale è ancora attiva, appare **Riprova**. L'autenticazione in corso continua. Il completamento rimuove il pulsante. Solo un tocco volontario ricarica la pagina, senza cancellare sessione o cache.
+
 Le lingue disponibili sono italiano, inglese, francese, spagnolo, tedesco e catalano. La precedenza è preferenza personale, lingua del centro, lingua del browser, italiano. I cataloghi condividono chiavi e variabili; date, numeri e plurali usano le API `Intl`. Le stringhe essenziali incorporate permettono di mostrare gli stati dell'app anche durante il caricamento del catalogo.
 
 ## Trasporto e ripresa
@@ -42,4 +48,4 @@ La query delle prenotazioni personali è limitata al periodo e usa l'indice `res
 
 Le suite di avvio e riapertura eseguono le funzioni applicative con promesse controllate e dati sintetici. Coprono sovrapposizione delle letture, cambi d'identità e periodo, permessi, scadenze, invalidazioni e preferenze persistenti. Le prove browser desktop e mobile simulate verificano l'interfaccia; non equivalgono a un collaudo del sistema operativo su un dispositivo fisico.
 
-La diagnostica `diagnostics=startup` è facoltativa e locale: registra nomi fissi delle fasi e durate, senza identità, credenziali, URL o dati Firestore. Per i comandi vedere [Sviluppo e test](SVILUPPO_E_TEST.md).
+Per misurare il tempo di apertura fino al modulo di accesso con la build locale vedere [Sviluppo e test](SVILUPPO_E_TEST.md).

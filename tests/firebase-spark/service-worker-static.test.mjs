@@ -114,7 +114,8 @@ test('la release corrente invalida insieme applicazione stile impostazioni e cac
   assert.match(index, /manifest\.webmanifest\?v=20261105a/);
   assert.match(index, /app-icon-any-192-v2\.png/);
   assert.match(app, /center-settings\.js\?v=20261014b/);
-  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ 'v461'/);
+  assert.match(serviceWorker, /CACHE_NAME = CACHE_PREFIX \+ 'v462'/);
+  assert.match(serviceWorker, /'\/icons\/app-icon-any-512-v2\.webp'/);
   assert.match(serviceWorker, /'\/icons\/happyduck\.png'/);
   assert.match(serviceWorker, /'\/diet-legend\.mjs'/);
   assert.match(serviceWorker, /CLEAR_APPLICATION_CACHE/);

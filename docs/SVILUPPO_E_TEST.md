@@ -78,18 +78,16 @@ Gli smoke test Playwright sono separati dal gate pre-deploy: `npm run deploy:hos
 
 ### Misure locali dell'avvio
 
-Aggiungere `diagnostics=startup` alla query della pagina (con `&` se contiene già altri parametri).
-Console e User Timing mostrano misure `tat:*`, senza inviare o salvare telemetria:
+Dopo `npm run build`, eseguire `node tools/measure-startup.mjs`. Lo script misura la prima
+apertura e la riapertura della build locale fino alla rimozione della schermata iniziale
+senza credenziali. Verificare anche `loginVisible` e `errors` nel risultato.
+Per più ripetizioni usare `TAT_PERF_RUNS`. La variabile `TAT_SMOKE_CHANNEL` seleziona
+il browser Chromium disponibile, ad esempio `chrome`. Con `TAT_PERF_DEVICE=iphone`
+si usa WebKit senza rallentamento artificiale.
 
-- `auth-start` e `auth-ready`: inizio Auth e prima notifica del ripristino, anche senza utente;
-- `app-evaluated`: inizio esecuzione di app.js dopo i suoi import statici;
-- `calendar-ready`: primo calendario personale renderizzato dopo le verifiche previste;
-- `startup-gate-released`: prima rimozione del blocco iniziale, anche per login o timeout.
-
-Questi punti sono misurati dall'inizio della navigazione e registrati una sola volta per documento.
-`calendar-ready` indica che il DOM è pronto, non il momento del paint. Non confondere il timeout
-dello splash con un calendario caricato. Le misure già presenti (`auth-restore`, `calendar-settings`,
-`domain:*`) indicano invece la durata della singola operazione e possono ripetersi durante i refresh.
+Il tempo fino al calendario modificabile richiede una misura separata. I test
+`resident-reopen-critical-path` e `resident-reopen-preferences` verificano con dati sintetici
+il numero di letture, il ripristino della sessione e la pubblicazione del periodo corretto.
 Per HTML e service worker usare anche la voce Navigation Timing negli strumenti del browser.
 Confrontare separatamente prima visita, riapertura con cache, token da rinnovare e ripresa della PWA.
 Il navigation preload è facoltativo secondo il browser; il fallback HTML dopo 1.200 ms rimane attivo.

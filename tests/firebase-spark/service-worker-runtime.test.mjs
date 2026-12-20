@@ -23,7 +23,7 @@ function worker({ offline = false, storageFailure = false, navigationPreload,
     }
   };
   vm.runInNewContext(source, {
-    URL,
+    URL, Response,
     self: {
       registration: { navigationPreload },
       location: { origin },
@@ -131,11 +131,30 @@ test('rete assente e cache piena non impediscono l attivazione', async () => {
   assert.equal(await (await sw.fetch(sdk)).text(), 'downloaded');
 });
 
+test('il manifest installato copre avvio offline e controllerchange senza confondere le versioni', async () => {
+  const sw = worker({ offline: true });
+  for (const path of ['/manifest.webmanifest', '/manifest-kitchen.webmanifest']) {
+    sw.entries.set(origin + path, new Response(JSON.stringify({ name: path })));
+    for (const suffix of ['?v=20261105a', '?v=20261105a&controlled=1']) {
+      const response = await sw.fetch(origin + path + suffix);
+      assert.deepEqual(await response.json(), { name: path });
+    }
+    const center = await sw.fetch(origin + path + '?v=20261105a&c=test_center');
+    assert.match((await center.json()).start_url, /c=test_center/);
+    assert.equal(sw.fetch(origin + path + '?v=other'), undefined);
+    assert.equal(sw.fetch(origin + path + '?v=20261105a&t=secret'), undefined);
+  }
+  assert.equal(sw.requests.length, 0);
+  assert.equal(sw.entries.size, 2);
+});
+
 test('lo splash versionato usa subito la copia installata anche offline', async () => {
   const sw = worker({ offline: true });
-  const splash = `${origin}/icons/app-icon-any-512-v2.png`;
-  sw.entries.set(splash, new Response('splash'));
-  assert.equal(await (await sw.fetch(splash)).text(), 'splash');
+  for (const format of ['webp', 'png']) {
+    const splash = `${origin}/icons/app-icon-any-512-v2.${format}`;
+    sw.entries.set(splash, new Response('splash'));
+    assert.equal(await (await sw.fetch(splash)).text(), 'splash');
+  }
   assert.equal(sw.requests.length, 0);
 });
 

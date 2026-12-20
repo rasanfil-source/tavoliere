@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  initI18n,
   setLocale,
   getLocale,
   t,
@@ -54,6 +55,23 @@ class MockElement {
 
 globalThis.document = new MockElement('html');
 globalThis.document.documentElement = globalThis.document;
+
+test('initI18n leaves translation to the first render only when requested', async () => {
+  const original = document.querySelectorAll;
+  let scans = 0;
+  document.querySelectorAll = function (selector) {
+    if (selector === '[data-i18n]') scans++;
+    return original.call(this, selector);
+  };
+  try {
+    await initI18n({ translateDom: false });
+    assert.equal(scans, 0);
+    applyTranslations(document);
+    assert.equal(scans, 1);
+    await initI18n();
+    assert.equal(scans, 2);
+  } finally { document.querySelectorAll = original; }
+});
 
 test('i18n runtime: cambio lingua aggiorna cataloghi, stringhe t() e formattazione', async () => {
   // Inizializza con italiano

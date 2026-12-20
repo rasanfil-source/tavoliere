@@ -577,23 +577,22 @@ const PERSONAL_APPEARANCE_DEFAULTS = Object.freeze({
   monthControlsSide: 'right', weekStartsOn: 'monday', language: 'it'
 });
 
-function getPersonalPreferencesStorageKey() {
+function getPersonalPreferencesStorageKey(residentIdentity = state.selectedParticipant?.participantId) {
   const user = getCurrentUser();
-  const residentIdentity = state.selectedParticipant?.participantId;
   const explicitResidentEntry = ['common', 'shared-admin'].includes(state.residentEntryKind);
   const identity = explicitResidentEntry && residentIdentity
     ? 'participant:' + residentIdentity
     : user && !user.isAnonymous && !isResidentTechnicalEmail(user.email)
     ? 'account:' + user.uid
-    : state.selectedParticipant?.participantId
-      ? 'participant:' + state.selectedParticipant.participantId
+    : residentIdentity
+      ? 'participant:' + residentIdentity
       : 'guest';
   return getCenterScopedStorageKey(RESIDENT_PREFERENCES_STORAGE_KEY) + ':' + encodeURIComponent(identity);
 }
 
-function loadResidentPreferences() {
+function loadResidentPreferences(participantId) {
   try {
-    const parsed = JSON.parse(window.localStorage.getItem(getPersonalPreferencesStorageKey()) || '{}');
+    const parsed = JSON.parse(window.localStorage.getItem(getPersonalPreferencesStorageKey(participantId)) || '{}');
     return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
   } catch {
     return {};
@@ -1702,7 +1701,7 @@ function handleKitchenPanelClick(event) {
 async function applyCenterDefaultLanguage(centerSettings) {
   const locale = resolveLocale(centerSettings?.language);
   if (locale !== getLocale()) {
-    await setLocale(locale, { persist: false });
+    await setLocale(locale, { persist: false, translateDom: false });
     renderAllViews();
   }
 }
@@ -1778,6 +1777,8 @@ async function bootstrapApp() {
   window.setTimeout(showStartupProgress, 2500);
   const i18nPromise = initI18n({
     development: window.location.hostname === 'localhost',
+    // renderAllViews traduce il DOM dopo aver creato anche gli elementi dinamici.
+    translateDom: false,
     centerLocale: state.centerContactSettings.language || null
   });
   preloadActiveViewModules();
@@ -4816,25 +4817,36 @@ async function performRefresh(source, operation) {
   hideStartupSplash();
 }
 
-function currentPersonalCalendarScope(participantId = state.selectedParticipant?.participantId) {
+function currentPersonalCalendarScope(participantId = state.selectedParticipant?.participantId,
+    view = state.mode, periodStart = null) {
   const uid = getCurrentUser()?.uid;
-  if (!uid || !participantId || !['week', 'participant'].includes(state.mode)) return null;
-  const start = state.mode === 'week' ? state.weekStartDate : startOfMonth(state.monthDate);
-  const count = state.mode === 'week' ? 7 : daysInMonth(start);
-  return { centerId: getActiveCenterId(), uid, participantId, view: state.mode,
+  if (!uid || !participantId || !['week', 'participant'].includes(view)) return null;
+  const start = periodStart || (view === 'week' ? state.weekStartDate : startOfMonth(state.monthDate));
+  const count = view === 'week' ? 7 : daysInMonth(start);
+  return { centerId: getActiveCenterId(), uid, participantId, view,
     start: formatDateId(start), end: formatDateId(addCalendarDays(start, count - 1)) };
 }
 
-function preparePersonalCalendarRead(forceStaticRefresh, participantId) {
-  const scope = currentPersonalCalendarScope(participantId);
+function preparePersonalCalendarRead(forceStaticRefresh, participantId, installedLaunch = false) {
+  let view = state.mode;
+  let start = view === 'week' ? state.weekStartDate : startOfMonth(state.monthDate);
+  // Solo un suggerimento per la lettura. Non cambia la vista, l'identità o i
+  // permessi. La pubblicazione ricontrolla l'intero contesto dopo il ripristino.
+  if (installedLaunch && participantId && getCurrentUser()?.isAnonymous) {
+    const preferences = loadResidentPreferences(participantId);
+    view = preferences.defaultView === 'month' ? 'participant' : 'week';
+    const today = getCenterToday();
+    start = view === 'week' ? startOfWeek(today, preferences.weekStartsOn || 'monday') : startOfMonth(today);
+  }
+  const scope = currentPersonalCalendarScope(participantId, view, start);
   if (!scope) return null;
   const timezone = state.centerContactSettings.timezone;
   const locale = getLocale();
   const revision = participantCalendarRevision;
   const options = { requireServer: true, forceStaticRefresh, timezone, locale, pendingMealKeys: activeSingleMealKeys() };
-  const read = state.mode === 'week'
-    ? loadParticipantWeek(scope.participantId, state.weekStartDate, 7, options)
-    : loadParticipantMonthData(scope.participantId, startOfMonth(state.monthDate), options);
+  const read = view === 'week'
+    ? loadParticipantWeek(scope.participantId, start, 7, options)
+    : loadParticipantMonthData(scope.participantId, start, options);
   // Gli errori vengono gestiti anche se un cambio di impostazioni o date rende la lettura superata.
   const result = read.then((value) => ({ value }), (error) => ({ error }));
   return { scope, timezone, locale, revision, result };
@@ -4973,7 +4985,8 @@ async function refreshParticipant(source, options = {}) {
             request.authUid = uid;
             // L'identità ricavata dalla sessione consente letture anticipate protette. La pubblicazione del calendario richiede anche la verifica di profilo, sigla e impostazioni correnti.
             void loadCenterCalendarSettings({ forceRefresh: source === 'manuale' }).catch(() => undefined);
-            preparedCalendar = preparePersonalCalendarRead(false, participantId);
+            preparedCalendar = preparePersonalCalendarRead(false, participantId,
+              source === 'avvio' && !state.calendarAnchoredToCenter && isInstalledPersonalAppLaunch());
           }
         });
       // Un cambio di autenticazione durante il ripristino invalida la richiesta: una risposta superata non può ricreare il modulo di accesso.
@@ -6852,6 +6865,12 @@ function renderAdminCenterAvatarEditor() {
 
 
 function realignPersonalWeek() {
+  // Al primo ripristino non esiste ancora una griglia da invalidare. La lettura
+  // preparata è riutilizzabile solo se le date definitive coincidono.
+  if (!state.calendarAnchoredToCenter && !state.participantWeek.length && !state.participantMonth.length) {
+    state.weekStartDate = startOfWeek(getCenterToday());
+    return;
+  }
   const previousStart = new Date(state.weekStartDate);
   const previousEnd = addCalendarDays(previousStart, 7);
   const today = getCenterToday();
