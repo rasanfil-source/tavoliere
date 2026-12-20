@@ -110,7 +110,7 @@ import{renderBlessing as Kn}from"./blessing-view.mjs?v=20261031b";import{initI18
             ${y.isToday?`<span>${p(c("time.today"))}</span>`:""}
           </button>
         `;return`
-          <article class="week-matrix-row${v}${T}" data-day-date="${y.date}">
+          <article class="week-matrix-row${O(y.date).getDay()===0?" week-matrix-row-sunday":""}${v}${T}" data-day-date="${y.date}">
             ${S?$:""}
             ${s?kl(y,d.get(y.date)):""}
             ${y.meals.map(x=>Du(y.date,x)).join("")}

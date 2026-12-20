@@ -7836,7 +7836,7 @@ function renderParticipantMeals() {
           </button>
         `;
         return `
-          <article class="week-matrix-row${todayClass}${subduedClass}" data-day-date="${day.date}">
+          <article class="week-matrix-row${parseDateId(day.date).getDay() === 0 ? ' week-matrix-row-sunday' : ''}${todayClass}${subduedClass}" data-day-date="${day.date}">
             ${weekControlsOnLeft ? dayButtonMarkup : ''}
             ${showMassColumn ? renderWeekMassButton(day, massByDate.get(day.date)) : ''}
             ${day.meals.map((meal) => renderMealCell(day.date, meal)).join('')}
