@@ -7473,6 +7473,8 @@ body[data-mode="admin"] .admin-shell-body {
 }
 
 /* Segni attenuati su fondo chiaro, indipendenti dalla palette scelta. */
+:root[data-colored-meal-marks="true"] .week-matrix :is(.week-scope-button-complete, .week-meal-heading-complete),
+:root[data-colored-meal-marks="true"] .week-matrix-row:not(.week-matrix-row-sunday) .week-day-button-complete,
 :root[data-colored-meal-marks="true"] :is(.week-meal-button, .month-flag)[aria-pressed="true"] {
   background: #edf4ef;
   border-color: #9ab6a3;
@@ -7481,6 +7483,8 @@ body[data-mode="admin"] .admin-shell-body {
   background: #f7efee;
   border-color: #c9aaa6;
 }
+:root[data-colored-meal-marks="true"] .week-matrix :is(.week-scope-button-complete, .week-meal-heading-complete),
+:root[data-colored-meal-marks="true"] .week-matrix-row:not(.week-matrix-row-sunday) .week-day-button-complete,
 :root[data-colored-meal-marks="true"] [aria-pressed="true"] > :is(.week-meal-mark, .month-flag-mark) {
   color: #467454;
 }

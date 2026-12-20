@@ -821,7 +821,8 @@ html[data-interface-family="cool"] .admin-interface-style-picker {
 }
 
 html[data-interface-family="cool"] .month-flag-present,
-html[data-interface-family="cool"] .week-matrix-row:not(.week-matrix-row-sunday) .week-day-button-complete,
+html[data-interface-family="cool"] .week-matrix :is(.week-scope-button-complete, .week-meal-heading-complete),
+html[data-interface-family="cool"] .week-matrix-row:where(:not(.week-matrix-row-sunday)) .week-day-button-complete,
 html[data-interface-family="cool"] .week-meal-button.meal-state-present {
   border-color: color-mix(in srgb, var(--confirmed) 45%, var(--view-border));
   background: var(--cool-confirmed-soft);
@@ -949,7 +950,8 @@ html[data-interface-style="urban"] .month-flag-present {
   box-shadow: none;
 }
 
-html[data-interface-style="urban"] .week-matrix-row:not(.week-matrix-row-sunday) .week-day-button-complete,
+html[data-interface-style="urban"] .week-matrix :is(.week-scope-button-complete, .week-meal-heading-complete),
+html[data-interface-style="urban"] .week-matrix-row:where(:not(.week-matrix-row-sunday)) .week-day-button-complete,
 html[data-interface-style="urban"] .week-meal-button.meal-state-present {
   border-color: transparent;
   background: var(--cool-confirmed-soft);
@@ -1056,7 +1058,8 @@ html[data-interface-variant="urban-plus"] .month-flag-present {
   }
 }
 
-.week-matrix-row:not(.week-matrix-row-sunday) .week-day-button-complete,
+.week-matrix :is(.week-scope-button-complete, .week-meal-heading-complete),
+.week-matrix-row:where(:not(.week-matrix-row-sunday)) .week-day-button-complete,
 .week-meal-button.meal-state-present {
   border-color: var(--primary);
   background: var(--primary);
