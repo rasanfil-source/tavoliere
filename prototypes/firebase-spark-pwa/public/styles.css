@@ -7491,3 +7491,13 @@ body[data-mode="admin"] .admin-shell-body {
 :root[data-colored-meal-marks="true"] [aria-pressed="false"] > :is(.week-meal-mark, .month-flag-mark) {
   color: #a4514e;
 }
+
+:root[data-colored-meal-marks="true"] button[data-month-scope][aria-pressed="true"] {
+  background: #edf4ef;
+  border-color: #9ab6a3;
+  color: #467454;
+}
+:root[data-colored-meal-marks="true"] button[data-month-scope][aria-pressed="true"] :is(.month-toggle-glyph, .month-scope-glyph) {
+  color: inherit;
+  -webkit-text-stroke-color: currentColor;
+}
