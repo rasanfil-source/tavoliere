@@ -1,4 +1,5 @@
 import { t, getLocale } from "./i18n/i18n.mjs?v=20261031b";
+import { serverNow } from "./date-utils.mjs?v=20261014b";
 import { escapeHtml } from "./html-utils.js?v=20261014b";
 import { renderBlessing } from "./blessing-view.mjs?v=20261031b";
 import { formatDietLabel, getDietBadgeTone, normalizeDietCode } from "./diet-utils.mjs?v=20261014b";
@@ -252,7 +253,7 @@ function renderFutureMass(screen) {
 
 function renderMassMetadata(status, blessingTime = '') {
   const yes = status === "YES";
-  return `<span class="summary-mass-metadata summary-mass-metadata-${yes ? "yes" : "no"}"><span>${escapeHtml(t("summary.mass"))}:</span><span class="mass-status-stack"><span class="summary-mass-metadata-dot" aria-hidden="true"></span><strong>${escapeHtml(t(yes ? "summary.yes" : "summary.no"))}</strong>${renderBlessing(blessingTime)}</span></span>`;
+  return `<span class="summary-mass-metadata summary-mass-metadata-${yes ? "yes" : "no"}"><span>${escapeHtml(t("summary.mass"))}:</span><span class="mass-status-stack"><strong><span class="summary-mass-metadata-dot" aria-hidden="true"></span>${escapeHtml(t(yes ? "summary.yes" : "summary.no"))}</strong>${renderBlessing(blessingTime)}</span></span>`;
 }
 
 export function scrollSummaryMatrix(
@@ -545,7 +546,7 @@ function renderKitchenMonthlySummaryContent(content, monthlyState, {
         ${previousDisabled ? 'disabled' : ''}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 6 12l9 8z"></path></svg>
       </button>
-      <p><strong>${escapeHtml(t('kitchen.monthly.period'))}</strong> ${escapeHtml(formatDate(periodStart))} – ${escapeHtml(formatDate(periodEnd))}</p>
+      <p><strong>${escapeHtml(t('kitchen.monthly.period'))}</strong> ${escapeHtml(formatKitchenPeriod(summary, periodStart, periodEnd))}</p>
       <button class="kitchen-monthly-nav-button" type="button"
         data-kitchen-month-step="1"
         aria-label="${escapeHtml(t('kitchen.monthly.next'))}"
@@ -567,6 +568,19 @@ function shiftKitchenMonthId(monthId, offset) {
   const nextYear = Math.floor(absoluteMonth / 12);
   const nextMonth = absoluteMonth % 12 + 1;
   return `${String(nextYear).padStart(4, '0')}-${String(nextMonth).padStart(2, '0')}`;
+}
+
+function formatKitchenPeriod(summary, start, end) {
+  const [year, month, days] = end.split('-').map(Number);
+  if (!summary?.finalized || serverNow() < new Date(year, month, 1).getTime()) {
+    return `${formatDate(start)} – ${formatDate(end)}`;
+  }
+  const locale = getLocale();
+  const title = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' })
+    .format(new Date(year, month - 1, 1));
+  const duration = locale.startsWith('it') ? `${days} gg` :
+    new Intl.NumberFormat(locale, { style: 'unit', unit: 'day', unitDisplay: 'short' }).format(days);
+  return `${title} (${duration})`;
 }
 
 function kitchenMonthEndDateId(monthId) {
@@ -812,7 +826,7 @@ function renderInternationalCard(column, { kitchen, residentLabel = "name", show
       <dl>
         ${column.guestCount > 0 ? `<div class="summary-international-guest-row"><dt>${escapeHtml(t("summary.guests"))}</dt><dd>${column.guestCount}</dd></div>` : ""}
         <div><dt>${escapeHtml(t("summary.diningMeals"))}</dt><dd>${renderDiningTotal(column, { contactHint: !kitchen && showContactHint })}</dd></div>
-        ${column.specialDiets.participantCount > 0 ? `<div><dt>${escapeHtml(t("summary.includedDiets"))}</dt><dd>${diets}</dd></div>` : ""}
+        ${column.specialDiets.participantCount > 0 ? `<div class="summary-international-diet-row"><dt>${escapeHtml(t("summary.includedDiets"))}</dt><dd>${diets}</dd></div>` : ""}
         ${column.sickCount > 0 ? `<div><dt>${escapeHtml(t("summary.sickMeals"))}</dt><dd>${renderSickMealCell(column)}</dd></div>` : ""}
         ${column.sickDiets.length > 0 ? `<div><dt>${escapeHtml(t("summary.sickDiets"))}</dt><dd>${renderSickDietCell(column)}</dd></div>` : ""}
       </dl>

@@ -1463,6 +1463,8 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
 }
 
 .summary-mass-metadata-dot {
+  display: inline-block;
+  flex: 0 0 0.58rem;
   width: 0.58rem;
   height: 0.58rem;
   border-radius: 50%;
@@ -1470,6 +1472,9 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
 }
 
 .summary-mass-metadata strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: inherit;
   font: inherit;
   font-weight: 800;
@@ -1528,6 +1533,25 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
 
 .summary-international-card dd {
   text-align: right;
+}
+
+.summary-international-card dl > .summary-international-diet-row {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+}
+
+.summary-international-diet-row dd {
+  min-width: 0;
+}
+
+.summary-international-diet-row .summary-matrix-diets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.summary-international-diet-row .summary-matrix-diets > li {
+  flex: 0 0 auto;
 }
 
 .summary-international-card .summary-matrix-total {

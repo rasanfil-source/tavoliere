@@ -102,7 +102,7 @@ test('actual presentation imports without evaluating translations or waiting for
     body: 'export const getLocale = () => window.i18n.getLocale(); export const t = (...args) => { window.translationCalls++; return window.i18n.t(...args); };'
   }));
   for (const name of ['summary-matrix-view.js', 'summary-matrix-model.js', 'blessing-view.mjs',
-    'html-utils.js', 'diet-utils.mjs', 'diet-legend.mjs']) {
+    'html-utils.js', 'diet-utils.mjs', 'diet-legend.mjs', 'date-utils.mjs']) {
     const source = (await readFile(new URL(name, root), 'utf8'))
       .replace(/\.\/i18n\/i18n\.mjs\?v=[^'"]+/g, '/i18n-observer.mjs');
     await page.route(`**/${name}*`, route => route.fulfill({ contentType: 'text/javascript', body: source }));

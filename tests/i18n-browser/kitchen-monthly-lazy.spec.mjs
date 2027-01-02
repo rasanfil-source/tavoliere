@@ -64,6 +64,7 @@ test('il riepilogo legge solo su apertura e selezione mese, mai sui refresh cuci
   expect(h.reads).toEqual([]);
   await page.locator('summary').click();
   await expect(page.locator('.kitchen-monthly-progress')).toContainText('09/12/2026');
+  await expect(page.locator('.kitchen-monthly-period p')).toHaveText('Periodo: 01/12/2026 – 31/12/2026');
   expect(h.modules).toHaveLength(1);
   expect(h.reads).toEqual(['current']);
   await expect(page.locator('.kitchen-monthly-meal-guests strong')).toHaveText(['0', '1', '0']);
@@ -74,6 +75,7 @@ test('il riepilogo legge solo su apertura e selezione mese, mai sui refresh cuci
   expect(h.reads).toEqual(['current']);
   await page.getByRole('button', { name: 'Mese precedente', exact: true }).click();
   await expect(page.locator('.kitchen-monthly-progress')).toHaveText('Totale definitivo');
+  await expect(page.locator('.kitchen-monthly-period p')).toHaveText('Periodo: novembre 2026 (30 gg)');
   await expect(page.locator('.kitchen-monthly-meal-guests')).toHaveCount(0);
   await expect(page.locator('.kitchen-monthly-guest-total strong')).toHaveText('1');
   expect(h.reads).toEqual(['current', '2026-11']);

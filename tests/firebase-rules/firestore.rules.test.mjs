@@ -28,6 +28,10 @@ const INVITATION_ID = 'a'.repeat(64);
 const ACCEPTED_ADMIN_INVITATION_ID = 'f'.repeat(64);
 const MARIO_ID = 'participant_mario';
 const LUCA_ID = 'participant_luca';
+function futureExpiration() {
+  return firebase.firestore.Timestamp.fromMillis(Date.now() + 7 * 24 * 60 * 60 * 1000);
+}
+
 const OPEN_WINDOW_ID = '2026-08-05_lunch';
 const CLOSED_WINDOW_ID = '2026-08-04_lunch';
 const RULES_PATH = new URL('../../prototypes/firebase-spark-pwa/firestore.rules', import.meta.url);
@@ -305,7 +309,7 @@ test('il proprietario della piattaforma genera un invito per un nuovo centro', a
   await assertSucceeds(db.doc(`centerInvitations/${INVITATION_ID}`).set({
     status: 'ACTIVE',
     createdBy: BOOTSTRAP_OWNER_UID,
-    expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+    expiresAt: futureExpiration(),
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }));
@@ -542,7 +546,7 @@ test('il ruolo vice non passa più dagli inviti Firebase amministrativi', async 
     role: 'MANAGER',
     status: 'ACTIVE',
     createdBy: ADMIN_UID,
-    expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+    expiresAt: futureExpiration(),
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }));
@@ -558,7 +562,7 @@ test('il responsabile invita un amministratore associandolo alla Persona scelta'
     role: 'ADMIN',
     status: 'ACTIVE',
     createdBy: ADMIN_UID,
-    expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+    expiresAt: futureExpiration(),
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }));
@@ -647,7 +651,7 @@ test('un amministratore già attivo completa un nuovo invito rimasto in sospeso'
     role: 'ADMIN',
     status: 'ACTIVE',
     createdBy: ADMIN_UID,
-    expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+    expiresAt: futureExpiration(),
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }));
@@ -703,7 +707,7 @@ test('il candidato può rifiutare l invito senza diventare amministratore', asyn
     role: 'ADMIN',
     status: 'ACTIVE',
     createdBy: ADMIN_UID,
-    expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+    expiresAt: futureExpiration(),
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }));
@@ -740,7 +744,7 @@ test('un profilo di un centro precedente accetta un nuovo invito amministratore'
     role: 'ADMIN',
     status: 'ACTIVE',
     createdBy: ADMIN_UID,
-    expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+    expiresAt: futureExpiration(),
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }));
@@ -819,7 +823,7 @@ test('un amministratore può accettare un nuovo centro senza perdere quello già
     role: 'ADMIN',
     status: 'ACTIVE',
     createdBy: ADMIN_UID,
-    expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+    expiresAt: futureExpiration(),
     createdAt: firebase.firestore.FieldValue.serverTimestamp(),
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }));
@@ -1364,7 +1368,7 @@ test('gli inviti amministrativi mostrano il ciclo di vita e rispettano la gerarc
   const publicDb = testEnv.authenticatedContext(PUBLIC_UID, anonymousToken()).firestore();
   const adminInvitationId = 'c'.repeat(64);
   const rejectedViceInvitationId = 'd'.repeat(64);
-  const expiresAt = firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z'));
+  const expiresAt = futureExpiration();
 
   await assertSucceeds(ownerDb.doc(publicParticipantPath(MARIO_ID)).set({
     viceAdminRole: true
@@ -2066,7 +2070,7 @@ test('un invito gia consumato non puo essere riutilizzato', async () => {
       createdBy: BOOTSTRAP_OWNER_UID,
       consumedBy: firstUid,
       centerId: `center_${firstUid}`,
-      expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+      expiresAt: futureExpiration(),
       createdAt: firebase.firestore.Timestamp.fromDate(new Date('2026-08-09T00:00:00Z')),
       consumedAt: firebase.firestore.Timestamp.fromDate(new Date('2026-08-09T01:00:00Z')),
       updatedAt: firebase.firestore.Timestamp.fromDate(new Date('2026-08-09T01:00:00Z'))
@@ -2725,7 +2729,7 @@ test('un batch personale di sei pasti resta entro il limite di accessi delle reg
   const mealWindowIds = [10, 11, 12, 13, 14, 15].map((day) => `2026-08-${day}_lunch`);
   await testEnv.withSecurityRulesDisabled(async (context) => {
     const db = context.firestore();
-    const future = firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z'));
+    const future = futureExpiration();
     await Promise.all(mealWindowIds.map((mealWindowId) => db.doc(mealWindowPath(mealWindowId)).set({
       centerId: CENTER_ID,
       mealDate: parseMealWindowId(mealWindowId)[0],
@@ -2917,7 +2921,7 @@ test('il salvataggio revisionato della persona resta entro i limiti delle regole
 async function seedBaseData() {
   await testEnv.withSecurityRulesDisabled(async (context) => {
     const db = context.firestore();
-    const future = firebase.firestore.Timestamp.fromDate(new Date('2026-12-31T22:59:59Z'));
+    const future = futureExpiration();
     const past = firebase.firestore.Timestamp.fromDate(new Date('2026-01-01T00:00:00Z'));
 
     await db.doc(centerPath()).set({
@@ -3059,7 +3063,7 @@ async function seedInvitation(invitationId) {
     await context.firestore().doc(`centerInvitations/${invitationId}`).set({
       status: 'ACTIVE',
       createdBy: BOOTSTRAP_OWNER_UID,
-      expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+      expiresAt: futureExpiration(),
       createdAt: firebase.firestore.Timestamp.fromDate(new Date('2026-08-09T00:00:00Z')),
       updatedAt: firebase.firestore.Timestamp.fromDate(new Date('2026-08-09T00:00:00Z'))
     });
@@ -3078,7 +3082,7 @@ async function seedAcceptedAdministratorInvitation() {
       createdBy: ADMIN_UID,
       consumedBy: CENTER_ADMIN_UID,
       acceptedEmail: 'admin@example.test',
-      expiresAt: firebase.firestore.Timestamp.fromDate(new Date('2027-01-01T00:00:00Z')),
+      expiresAt: futureExpiration(),
       createdAt: acceptedAt,
       consumedAt: acceptedAt,
       updatedAt: acceptedAt
@@ -3092,7 +3096,7 @@ async function seedAcceptedAdministratorInvitation() {
 }
 
 async function createSession(db, uid, data) {
-  const future = firebase.firestore.Timestamp.fromDate(new Date('2026-12-31T22:59:59Z'));
+  const future = futureExpiration();
   await db.doc(sessionPath(uid)).set({
     centerId: CENTER_ID,
     status: 'ACTIVE',
