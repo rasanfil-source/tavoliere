@@ -6,7 +6,7 @@ const publicRoot = new URL('../../prototypes/firebase-spark-pwa/public/', import
 export async function loadBrowserModule(file, dependencies, exportedNames) {
   const original = await readFile(new URL(file, publicRoot), 'utf8');
   if (original.includes('blessing-view.mjs')) {
-    const blessing = await loadBrowserModule('blessing-view.mjs', dependencies, ['renderBlessing']);
+    const blessing = await loadBrowserModule('blessing-view.mjs', dependencies, ['renderBlessing', 'renderBlessingBadge']);
     dependencies = { ...blessing, ...dependencies };
   }
   if (original.includes("from './administrator-deletion-protection.js")) {

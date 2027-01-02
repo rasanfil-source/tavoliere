@@ -1,7 +1,7 @@
 import { t, getLocale } from "./i18n/i18n.mjs?v=20261031b";
 import { serverNow } from "./date-utils.mjs?v=20261014b";
 import { escapeHtml } from "./html-utils.js?v=20261014b";
-import { renderBlessing } from "./blessing-view.mjs?v=20261031b";
+import { renderBlessing, renderBlessingBadge } from "./blessing-view.mjs?v=20261031b";
 import { formatDietLabel, getDietBadgeTone, normalizeDietCode } from "./diet-utils.mjs?v=20261014b";
 import { normalizeKitchenDietLegend } from "./diet-legend.mjs?v=20261014b";
 import {
@@ -254,6 +254,12 @@ function renderFutureMass(screen) {
 function renderMassMetadata(status, blessingTime = '') {
   const yes = status === "YES";
   return `<span class="summary-mass-metadata summary-mass-metadata-${yes ? "yes" : "no"}"><span>${escapeHtml(t("summary.mass"))}:</span><span class="mass-status-stack"><strong><span class="summary-mass-metadata-dot" aria-hidden="true"></span>${escapeHtml(t(yes ? "summary.yes" : "summary.no"))}</strong>${renderBlessing(blessingTime)}</span></span>`;
+}
+
+function renderInternationalMassMetadata(status, blessingTime = '') {
+  const yes = status === "YES";
+  const mass = `<span class="summary-mass-metadata summary-mass-metadata-${yes ? "yes" : "no"} summary-international-mass-badge"><span>${escapeHtml(t("summary.mass"))}</span><strong><span class="summary-mass-metadata-dot" aria-hidden="true"></span>${escapeHtml(t(yes ? "summary.yes" : "summary.no"))}</strong></span>`;
+  return `${mass}${renderBlessingBadge(blessingTime)}`;
 }
 
 export function scrollSummaryMatrix(
@@ -808,7 +814,7 @@ function hasSpecialOperationalContent(screen) {
 function renderInternationalCard(column, { kitchen, residentLabel = "name", showContactHint = true, showMassMetadata = false }) {
   const diets = kitchen ? renderKitchenDietCell(column) : renderDietCell(column);
   const massMetadata = showMassMetadata && column.dayMassStatus !== "UNKNOWN"
-    ? renderMassMetadata(column.dayMassStatus, column.blessingTime)
+    ? renderInternationalMassMetadata(column.dayMassStatus, column.blessingTime)
     : "";
   const mobileGuests = column.guestCount > 0
     ? `<span class="summary-international-mobile-guests">${escapeHtml(t("summary.guests"))}: <strong>${column.guestCount}</strong></span>`

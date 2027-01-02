@@ -1397,11 +1397,11 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
 
 .summary-international-card > header {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   min-height: 80px;
   box-sizing: border-box;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 13px 15px;
   border-bottom: 1px solid var(--view-border);
   background: var(--view-control);
@@ -1413,12 +1413,15 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
 }
 
 .summary-international-card-actions {
+  grid-column: 1 / -1;
   display: flex;
+  width: 100%;
   min-width: 0;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  justify-self: end;
+  justify-self: stretch;
   text-align: right;
 }
 
@@ -1478,6 +1481,49 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
   color: inherit;
   font: inherit;
   font-weight: 800;
+}
+
+.summary-international-card header .summary-international-mass-badge {
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 8px;
+  font-size: 0.75rem;
+}
+
+.summary-international-card header .summary-international-mass-badge strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: inherit;
+}
+
+.summary-international-card header .summary-international-blessing-badge {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border: 1px solid var(--view-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.summary-international-card header .summary-international-blessing-badge .blessing-icon {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.summary-international-card header .summary-international-blessing-badge > .blessing-time {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .summary-mass-metadata-yes {
@@ -1956,12 +2002,6 @@ html[data-interface-family="cool"] [data-kitchen-panel] .kitchen-date {
     background: color-mix(in srgb, var(--primary) 7%, var(--surface));
     color: var(--primary);
     font-size: 0.72rem;
-  }
-
-  .summary-international-card-actions {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
   }
 
   .summary-international-guest-row {

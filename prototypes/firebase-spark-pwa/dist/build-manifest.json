@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "release": "5784f496f020de86",
+  "release": "136a3faf574fd76f",
   "firebaseVersion": "12.17.0",
   "firestore": "full",
-  "entry": "/assets/app-WGNJ27JV.js",
+  "entry": "/assets/app-YH6FNQPY.js",
   "styles": [
     "/assets/styles-Y7T2KCYP.css",
-    "/assets/summary-matrix-refinements-I3I7JFBG.css"
+    "/assets/summary-matrix-refinements-BJAX4OUS.css"
   ],
   "initial": [
-    "/assets/app-WGNJ27JV.js",
-    "/assets/chunk-AK6UEO5N.js",
+    "/assets/app-YH6FNQPY.js",
+    "/assets/chunk-7JVJMFCU.js",
     "/assets/chunk-ARTIAUVC.js",
     "/assets/chunk-DLR4X4JC.js",
     "/assets/chunk-EGR3CO3S.js",
@@ -25,9 +25,9 @@
     "/assets/chunk-T63ZSDGB.js"
   ],
   "resident": [
-    "/assets/app-WGNJ27JV.js",
+    "/assets/app-YH6FNQPY.js",
     "/assets/chunk-3CLYYIEI.js",
-    "/assets/chunk-AK6UEO5N.js",
+    "/assets/chunk-7JVJMFCU.js",
     "/assets/chunk-ARTIAUVC.js",
     "/assets/chunk-DLR4X4JC.js",
     "/assets/chunk-EGR3CO3S.js",
@@ -75,8 +75,8 @@
         }
       ]
     },
-    "/assets/chunk-256LXUCY.js": {
-      "bytes": 33125,
+    "/assets/chunk-SNLKKPZD.js": {
+      "bytes": 33461,
       "source": "summary-matrix-view.js",
       "inputs": [
         "prototypes/firebase-spark-pwa/public/summary-matrix-model.js",
@@ -84,7 +84,7 @@
       ],
       "imports": [
         {
-          "path": "/assets/chunk-AK6UEO5N.js",
+          "path": "/assets/chunk-7JVJMFCU.js",
           "kind": "import-statement"
         },
         {
@@ -541,7 +541,7 @@
         }
       ]
     },
-    "/assets/app-WGNJ27JV.js": {
+    "/assets/app-YH6FNQPY.js": {
       "bytes": 276349,
       "source": "app.js",
       "inputs": [
@@ -557,7 +557,7 @@
       ],
       "imports": [
         {
-          "path": "/assets/chunk-AK6UEO5N.js",
+          "path": "/assets/chunk-7JVJMFCU.js",
           "kind": "import-statement"
         },
         {
@@ -653,7 +653,7 @@
           "kind": "dynamic-import"
         },
         {
-          "path": "/assets/chunk-256LXUCY.js",
+          "path": "/assets/chunk-SNLKKPZD.js",
           "kind": "dynamic-import"
         },
         {
@@ -666,8 +666,8 @@
         }
       ]
     },
-    "/assets/chunk-AK6UEO5N.js": {
-      "bytes": 1331,
+    "/assets/chunk-7JVJMFCU.js": {
+      "bytes": 1669,
       "source": null,
       "inputs": [
         "prototypes/firebase-spark-pwa/public/blessing-view.mjs"
@@ -979,8 +979,8 @@
       ],
       "imports": []
     },
-    "/assets/summary-matrix-refinements-I3I7JFBG.css": {
-      "bytes": 50220,
+    "/assets/summary-matrix-refinements-BJAX4OUS.css": {
+      "bytes": 51051,
       "source": "summary-matrix-refinements.css",
       "inputs": [
         "prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css"
@@ -995,11 +995,10 @@
     "/admin-participant-data.js": "e9ea3a50c12c752bccb37aa2e2b6d71e5c74a75019f446541b61d4c1f77f1326",
     "/administrator-deletion-protection.js": "74c324fad5aeab5474b261ab807a0d6ba59e10a2a62fddc11c9f31783edbf6cd",
     "/app.js": "7de238a353411e44d092df4cc56e01f5c5882604206675632d6c61de54ffa8c9",
-    "/assets/app-WGNJ27JV.js": "9e048271c8ee191c87b1104231ad0437087b596ec97cce36d1ecba4cbbad8e36",
-    "/assets/chunk-256LXUCY.js": "dbb919c0febfefe6e1618c6e4fac26489b52e9a5fb94cfd488893db9541fa85e",
+    "/assets/app-YH6FNQPY.js": "ddc675e982939fa09c59041be1a2655b6e51761216b0c3e4c093b933f719938a",
     "/assets/chunk-3CLYYIEI.js": "eec81b74dea81b05570528e745ed0542b95572038d66bd17c0e9db1d648ca163",
+    "/assets/chunk-7JVJMFCU.js": "98d5b6c38900796f18b3200dfd818ebb1baac5a76a79e79d09717d8a65d94704",
     "/assets/chunk-AEBO42EE.js": "04beea27a84b1d250057d424d21da7e2c102e0b7fccecf020f67539e79617e3a",
-    "/assets/chunk-AK6UEO5N.js": "8175c71d134cff06796ec87920d5e49883279b6c34b2cd92b9119f16a28f14fa",
     "/assets/chunk-ARTIAUVC.js": "967c660b70465987ffe07064e25c52f70fa8a58bd70d77eec3e31c8217e751b8",
     "/assets/chunk-CXNZ2KIU.js": "01833d8893d29b8255b70740de19bc28e73617fcc613f04d8b54d2c90a1eef7e",
     "/assets/chunk-DLR4X4JC.js": "54262d80ce5523709553c4b230ed877480c7db8982c5df098142329cb9667542",
@@ -1026,6 +1025,7 @@
     "/assets/chunk-OM4YWYRX.js": "9acbbae6afdd7fb8cedae4320c3d0a9c5cdb223ad2f67091e8ccf61954cc2281",
     "/assets/chunk-QS5PILKR.js": "5b54751c9561849f08f835a44a8ad479001a5cb909044e4828009aa2ef13d299",
     "/assets/chunk-RHTB44Z5.js": "47efb7fd44da302909ddcbf2ccbd9d48198ed8db1024ca919b1ce731b6219560",
+    "/assets/chunk-SNLKKPZD.js": "17ba763fb298e30455ebc7ca5965a7a6d76ec662104a99a3902f4e46d994ad02",
     "/assets/chunk-T63ZSDGB.js": "bc2e8a6bdc97fa6fccb5de860735e864a8e8d7e69737e9570ce342e9ed78153e",
     "/assets/chunk-TFTCEFYC.js": "685715515d60ca182374364bc2664dbc42774d1e29284762a5d0a92ca62537e6",
     "/assets/chunk-UT4QHKOP.js": "e8c05e4d571a885e5964909bd879c567e9cdbcbfaf2a2e77b66a6997eb8e7724",
@@ -1033,9 +1033,9 @@
     "/assets/chunk-WGIQMEHI.js": "62f35103d2158fb3a674bc2f13c76b4d18892633e07919d2dc416b5809cb7d93",
     "/assets/chunk-YQJIS4TJ.js": "c07d6cc28f1b4f390bcb92bacbe9965d67013967e546b48bc961d29637fe8315",
     "/assets/styles-Y7T2KCYP.css": "88796920585b8a278281567cd300bb0594667c5d64ce16bd7dc86f28000df262",
-    "/assets/summary-matrix-refinements-I3I7JFBG.css": "47c82ec520fe5db2fac7d27ea72a9a3031ac04808a1ffc922b0b28455d6eb3b0",
+    "/assets/summary-matrix-refinements-BJAX4OUS.css": "ddd1adec9ea005001eaac448ece5206c15791b0a279a8c2c164f8e677dbd49a4",
     "/audit-log.js": "3b3b79532fe853ee17c1f2bc70d4e363e6ca4d702240d55f8f6ba54b90cc9854",
-    "/blessing-view.mjs": "7f2939097503bc51a7327cfce4fb9272000b747fab5645404c52863e04553f60",
+    "/blessing-view.mjs": "1c7876f34ecbfe454f42a382cb111dbb546fcb5228bd6c23d1a8d6c07af0bc89",
     "/booking-for.mjs": "edcb9781825461c37bd7c4ce0a3f7c0f8c8f214394b606adcee232b54384b518",
     "/bootstrap-demo.js": "879d363b94651bdeadd74755354e20c77e92b29069b20654cc56a013119b46b9",
     "/calendar-configuration.js": "67e88077f2d6961fc96a32e69114bbe08653bf028df155118a182a2a1fc5203b",
@@ -1079,7 +1079,7 @@
     "/icons/happyduck-badge.png": "762307a286de4d970390a1ac5311386f945f349fbf0a1eb3762d17bdd4d645d2",
     "/icons/happyduck.png": "77138134e9beb5583c46d1db294f459d06c2561867578e9d99c8b0ee418b39c9",
     "/icons/whatsapp.svg": "083bac30fd04e44e09d195d6588943831b142433e94b5c8f50d390baa2d74013",
-    "/index.html": "1d4798df73e0528f35a70676eb71cbdba8a87f1f7b6783d5d2487a7037fb5e0f",
+    "/index.html": "70650e22f0576351866aa4b6641a06d62ed968c27f7935baea27772463816c84",
     "/kitchen-data.js": "bc7cfceb4ae9312d3214eb3fe9f96333f3dd49806607547ec959ca378e77cde1",
     "/kitchen-monthly-summary.js": "281a602d1ba1f344d4a03d22b132880671da61858e4b2433f735a14d41f8f68b",
     "/kitchen-notes.js": "70c8440932ab3aa19cc60a29742ed48323e4d0a3b73bd1e6ced0f224161a097f",
@@ -1094,9 +1094,9 @@
     "/styles.css": "88796920585b8a278281567cd300bb0594667c5d64ce16bd7dc86f28000df262",
     "/summary-contact-hint.mjs": "c8d9e1d48ae5277610754c3ebfffe625edba30d0eb3d3c85f8c5b7519717e2ab",
     "/summary-matrix-model.js": "27680bd862b3b52fd120f7fc4a4850e0f07e4fa45a47e5435560c5235e5d13c7",
-    "/summary-matrix-refinements.css": "47c82ec520fe5db2fac7d27ea72a9a3031ac04808a1ffc922b0b28455d6eb3b0",
-    "/summary-matrix-view.js": "932ca6bac01dd0281f055113212cd269e11966e1ec960b99bca89d45f8f881fa",
-    "/sw.js": "485f7a2e7eea00f13f9c2d12d37494246e98726e0f25612360ac4ad86964a092"
+    "/summary-matrix-refinements.css": "ddd1adec9ea005001eaac448ece5206c15791b0a279a8c2c164f8e677dbd49a4",
+    "/summary-matrix-view.js": "6df15ade988dd5812572d105a8df6de91fad0fb6be9a38eb0dd88bac18ee0da3",
+    "/sw.js": "ff9acf6f430ab183f174672061a6976db47d18b8590f4a59c9270bd681719508"
   },
   "sources": {
     "prototypes/firebase-spark-pwa/public/access-links.js": "4ecb837ea25af027cf79382934be0effa23965ce707ed0199512832c7a994120",
@@ -1106,7 +1106,7 @@
     "prototypes/firebase-spark-pwa/public/administrator-deletion-protection.js": "ae467f5ac9dcf69ffdd220c3d4e4bd9e3552b9ce95e611636e6f8818ab42ef4a",
     "prototypes/firebase-spark-pwa/public/app.js": "e0ec1f1e4bcb6b628e7996e04e71aa41638fdb1ef7c0b5f3166138a41475ee31",
     "prototypes/firebase-spark-pwa/public/audit-log.js": "bc3a14c50aacdf7d08e5f24f845d86013617987ddae2f0a4516bb1b4d08af9fe",
-    "prototypes/firebase-spark-pwa/public/blessing-view.mjs": "6fca97d0d28aee8067b311a145974c92f29c83f4883c207ac10615c447307b6b",
+    "prototypes/firebase-spark-pwa/public/blessing-view.mjs": "c62e0b93edf1a16b41d6a26618fc56145902080134bad0c82687da9526f7ca74",
     "prototypes/firebase-spark-pwa/public/booking-for.mjs": "74efcc3cdb502ab491810caa50b26bb03d2306b3e19baf1964fc34e4b46a82ea",
     "prototypes/firebase-spark-pwa/public/bootstrap-demo.js": "7e774fb21aff315a576acc922781a963a676f0bf1edb2c7cf351be91c12fcad3",
     "prototypes/firebase-spark-pwa/public/calendar-configuration.js": "8fd267d7c1d2394255e8d9ef0b820f2f78b5539dee0f19cb56e6085e1b3599ab",
@@ -1165,8 +1165,8 @@
     "prototypes/firebase-spark-pwa/public/styles.css": "8d7cfd8f19c62e920ff86888565cdb5b5a094045401c73ce03ade47cd0c28d3e",
     "prototypes/firebase-spark-pwa/public/summary-contact-hint.mjs": "7ced78dd49f412af720d84f1d03f445d8f32188c33df5915b20a6e8710305cf1",
     "prototypes/firebase-spark-pwa/public/summary-matrix-model.js": "c61438cbffd0e038f21e3a815ccb610386d46dad5065be782d2be70287fc379b",
-    "prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css": "016cc48778cfeb1706296902de72e28014558f8814e2fe9ebbc809f49f849beb",
-    "prototypes/firebase-spark-pwa/public/summary-matrix-view.js": "0ba14ccb35374b58f82dfed335faa47c7bebf63cce7f1b439e536041512a2f54",
+    "prototypes/firebase-spark-pwa/public/summary-matrix-refinements.css": "ed61ce1a1b20fb0be9be56c9c585069871570968c9a87d2bf3c5f083fe4ee376",
+    "prototypes/firebase-spark-pwa/public/summary-matrix-view.js": "e8dbcef4dbc045999664b82f2e4959f871974f5b1693db6922a94cd8625aa1ce",
     "prototypes/firebase-spark-pwa/public/sw.js": "da6dcd7b50a24a937f5287bec2013a38d76caaf25b5171fda0dea32fb6017d78",
     "tools/build-public.mjs": "beb9156d2105cda3bde77398252f4f4e7896f572c2377222c6707d4de1d7fb84",
     "package-lock.json": "9ceefe538a435895cfc52b669ad1af7296b9312d248c5ed96303a8779d991171"

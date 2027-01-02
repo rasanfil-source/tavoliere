@@ -64,16 +64,18 @@ test('il mobile usa la stessa struttura per le due schermate anche senza situazi
 test('Internazionale, Futura e Cucina Internazionale integrano la Messa nell intestazione', () => {
   assert.match(view, /function renderMassMetadata\(status, blessingTime = ''\)/);
   assert.match(view, /summary-mass-metadata-dot/);
+  assert.match(view, /function renderInternationalMassMetadata\(status, blessingTime = ''\)/);
+  assert.match(view, /renderBlessingBadge\(blessingTime\)/);
   assert.match(view, /showMassMetadata: index === 0/);
   assert.match(view, /index === 0 \|\| columns\[index - 1\]\?\.dateId !== column\.dateId/);
   assert.match(view, /\$\{renderFutureMass\(screen\)\}[\s\S]*<\/header>/);
-  assert.doesNotMatch(view, /renderInternationalMass/);
+  assert.doesNotMatch(view, /renderMassMetadata\(column\.dayMassStatus/);
   assert.match(styles, /\.summary-mass-metadata \{[\s\S]*border-radius: 999px/);
   assert.match(styles, /\.summary-mass-metadata-yes \{[\s\S]*var\(--affirmative\)/);
   assert.match(styles, /\.summary-mass-metadata-no \{[\s\S]*var\(--danger\)/);
   assert.match(view, /class="summary-international-card-actions"/);
-  assert.match(styles, /\.summary-international-card > header \{[\s\S]*grid-template-columns: auto minmax\(0, 1fr\) auto/);
-  assert.match(styles, /\.summary-international-card-actions \{[\s\S]*justify-content: flex-end;[\s\S]*justify-self: end/);
+  assert.match(styles, /\.summary-international-card > header \{[\s\S]*grid-template-columns: auto minmax\(0, 1fr\)/);
+  assert.match(styles, /\.summary-international-card-actions \{[\s\S]*grid-column: 1 \/ -1;[\s\S]*justify-content: flex-end/);
 });
 
 test('Futura elenca i codici dieta reali senza ridurli a un conteggio', () => {

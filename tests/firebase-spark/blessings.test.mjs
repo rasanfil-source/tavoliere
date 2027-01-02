@@ -101,7 +101,7 @@ test('scadenza, calendario assente e autentico rifiuto di accesso restano distin
   await assert.rejects(race.module.saveBlessing(date, '18:30'), { code: 'blessing/cutoff' });
 });
 
-test('tutti i riepiloghi mostrano + e ora nel giorno giusto anche senza Messa', async () => {
+test('i riepiloghi mostrano la benedizione nel giorno giusto anche senza Messa', async () => {
   const days = ['2026-10-28', '2026-10-29', '2026-10-30'].map(dateId => ({ dateId,
     meals: ['breakfast', 'lunch', 'dinner'].map(mealTypeId => ({ mealTypeId, present: [], count: 0 })) }));
   const operations = days.map((day, i) => ({ dateId: day.dateId,
@@ -116,12 +116,12 @@ test('tutti i riepiloghi mostrano + e ora nel giorno giusto anche senza Messa', 
     const screens = kitchen ? buildKitchenMatrixScreens(days, operations) : buildSummaryMatrixScreens(days, [], operations);
     assert.equal(screens[0].columns.find(column => column.mealTypeId === 'lunch').blessingTime, '');
     assert.equal(screens[1].columns.find(column => column.mealTypeId === 'lunch').blessingTime, '18:30');
-    for (const render of [view.renderScreen, view.renderInternationalScreen]) {
+    for (const [render, hasBlessingPlus] of [[view.renderScreen, true], [view.renderInternationalScreen, false]]) {
       const html = render(screens[1], { kitchen, activeIndex: 1 });
       assert.match(html, /Benedizione eucaristica \(18:30\)/);
-      assert.match(html, /class="blessing-plus(?: blessing-plus-side)?"[^>]*>\+<\/span>/);
+      assert.equal(/class="blessing-plus(?: blessing-plus-side)?"[^>]*>\+<\/span>/.test(html), hasBlessingPlus);
       assert.match(html, /class="blessing-icon" viewBox="0 0 24 24"[^>]*>/);
-      assert.match(html, /(?:class="blessing-time" aria-hidden="true">|<small aria-hidden="true">)\(18:30\)/);
+      assert.match(html, /(?:class="blessing-time" aria-hidden="true">|<small aria-hidden="true">)(?:\(18:30\)|18:30)/);
       assert.match(html, />No<\//);
     }
     if (!kitchen) {
